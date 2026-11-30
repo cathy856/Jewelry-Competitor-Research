@@ -1,45 +1,45 @@
 {
-  "generatedAt": "2026-11-17T01:49:06.655722+00:00",
-  "release": "2026-11-16",
-  "source": "全球珠宝竞品调研工作台_20261117版本日志优化.html",
-  "sourceBytes": 247328001,
-  "sourceSha256": "d1ce2a1a844e8973773b8fa3869ef9645776ed7677e68ceeb9c32839b2a9b20e",
-  "sites": 69,
-  "products": 42697,
-  "visionS": 71818,
-  "visionItems": 41034,
-  "baselineProducts": 38562,
-  "newProducts": 4135,
+  "generatedAt": "2026-11-30T05:02:40.745Z",
+  "release": "2026-11-30",
+  "source": "全球珠宝竞品调研工作台_20261130增量审核版.html",
+  "sourceBytes": 263942177,
+  "sourceSha256": "309d84bbe9cd82034da77bde5c6b5b1cac6f88bab5ee592004d581c4ae5239a4",
+  "sites": 70,
+  "products": 44884,
+  "visionS": 76192,
+  "visionItems": 43221,
+  "baselineProducts": 42697,
+  "newProducts": 2187,
   "files": [
     {
-      "path": "data/registry-base-20261116.js",
-      "bytes": 88394,
-      "sha256": "0b85cf7b4923d67e8e780582a9757e208ab42824df7eb11fd813f42a507c5e5a"
+      "path": "data/registry-base-20261130.js",
+      "bytes": 88887,
+      "sha256": "238dea39d39feb6bf6a7ee7f2a5dd37971d65c5983560130453330569dde3a50"
     },
     {
-      "path": "data/registry-000-20261116.js",
-      "bytes": 5465393,
-      "sha256": "93cb1afc4fbbf2a1e9680158c2b0d6d56b5c2026adf5031cbf62ebd53c26ea16"
+      "path": "data/registry-000-20261130.js",
+      "bytes": 5777744,
+      "sha256": "16fc3b1046bd3a135ff81edadd97d2739aca69fe3ec952cbcbf5751242a738fb"
     },
     {
-      "path": "data/registry-001-20261116.js",
-      "bytes": 6856540,
-      "sha256": "d8ffdea73eaf88733567fa19bdd9b97aa0fae793e467ae17f7452b1f72e5f822"
+      "path": "data/registry-001-20261130.js",
+      "bytes": 7139850,
+      "sha256": "7b5be2da5154ac277dc39eaffa31eeae002a67ac36bbe14db940601f37d279b2"
     },
     {
-      "path": "data/registry-002-20261116.js",
-      "bytes": 7333902,
-      "sha256": "ce16d5368a2cc5bcee8ec3eaa949c98649ee9fcf32878719c6f04d1913338e78"
+      "path": "data/registry-002-20261130.js",
+      "bytes": 7353040,
+      "sha256": "ea98f053d78391831c691f274bc1dd3b54165753edec6839b710febfb2bebd5c"
     },
     {
-      "path": "data/registry-003-20261116.js",
-      "bytes": 7251168,
-      "sha256": "bee86c727b4a4f44e9a629417eb641a38b3095257cccdce0edba0fb61d426beb"
+      "path": "data/registry-003-20261130.js",
+      "bytes": 7856409,
+      "sha256": "a00543db5a5a301abb743b41e2ce24e6efd84b1cc54298ec3177e49391028f14"
     },
     {
-      "path": "data/registry-004-20261116.js",
-      "bytes": 4945459,
-      "sha256": "9b983bce9aeffdbc2b7a8ce85f195669e6a76668714f2a066ef3b6a4d56cb692"
+      "path": "data/registry-004-20261130.js",
+      "bytes": 4960636,
+      "sha256": "5dd713c06b129c29065f83b5ce1d8b7e46656875e31df593ec486496de4653ee"
     },
     {
       "path": "data/registry-004.js",
@@ -52,14 +52,14 @@
       "sha256": "7c44d0ecf3c8333a9459dc7e6de89353da1c4502d5be0b791489536a4fb29122"
     },
     {
-      "path": "data/registry-007-20261116.js",
-      "bytes": 8327420,
-      "sha256": "36b692ccc974616604280416523556d7649b0c58833eb39192ff35145e99995a"
+      "path": "data/registry-007-20261130.js",
+      "bytes": 8019112,
+      "sha256": "bf41a627eb34e690592826a53734b041499dc90270ffc865e6bf618eb0af8cd8"
     },
     {
-      "path": "data/registry-007.js",
-      "bytes": 1677447,
-      "sha256": "d5e1da9f7295c6654b10ef81cc01ec5de6048e4e266aa29b20d2290d42bb3d57"
+      "path": "data/registry-008-20261130.js",
+      "bytes": 3215709,
+      "sha256": "c1503b6de42b4f0d8eb34e156f63aab4264ad46e11719901185e059e583927ca"
     },
     {
       "path": "data/registry-008.js",
@@ -87,34 +87,49 @@
       "sha256": "556f7b1c4dfd4051c6d83cc67c10e5f54d97b1158fbdc877f597caef274d8c09"
     },
     {
-      "path": "data/registry-014-20261116.js",
-      "bytes": 6255135,
-      "sha256": "bfa5baf23f7e7b711297573bb071f0919c153282fe4ba96f49136a004fce3bb9"
+      "path": "data/registry-014-20261130.js",
+      "bytes": 8386215,
+      "sha256": "988c07647f9c0e3c0a6198c2fed65ff8b7ecd214594a2da284e813c4ab2bd926"
     },
     {
-      "path": "data/registry-015-20261116.js",
-      "bytes": 8356369,
-      "sha256": "fce8713dc74166b54b52fc13490e63b812e6d376ee70f2c0105b0f3d7bbef37b"
+      "path": "data/registry-015-20261130.js",
+      "bytes": 4515522,
+      "sha256": "23cae1d8f7ba3a8d786131e8863382c5dd9038efe923459f55efbecee7c6ed11"
     },
     {
-      "path": "data/registry-016-20261116.js",
-      "bytes": 8259568,
-      "sha256": "bce2ce6860bed05402a3772e5647356405b1624980633dae8c354587d45244aa"
+      "path": "data/registry-016-20261130.js",
+      "bytes": 6943840,
+      "sha256": "32d0535c3cebbdd829bc7f1c03fc894b1b4747fbe1e31b2e2a37512e0d65a5a0"
     },
     {
-      "path": "data/registry-017-20261116.js",
-      "bytes": 7480610,
-      "sha256": "b39b803a1872442bb9c237a8a6727f515d759fd08feef49ff2e5340594ad4d4b"
+      "path": "data/registry-017-20261130.js",
+      "bytes": 7050504,
+      "sha256": "fbf5eb0e401c0ed94dea5d64dccb5826a878851ed53a2cf2958297659f80849a"
     },
     {
-      "path": "data/registry-018-20261116.js",
-      "bytes": 8156077,
-      "sha256": "b1ba54744556b30f0124d440593d9e21174367f414fc563947037f73a9326fc6"
+      "path": "data/registry-018-20261130.js",
+      "bytes": 3932541,
+      "sha256": "4b37cc29a520300f1519a337b64ef501f8deecb3eae1131e028e140450fcee4e"
     },
     {
-      "path": "data/registry-019-20261116.js",
-      "bytes": 6046857,
-      "sha256": "a0e0b81df34835e29a4abeed8b53295d2c5373cd0ed65078ac1510827cbe3d26"
+      "path": "data/registry-019-20261130.js",
+      "bytes": 6876336,
+      "sha256": "a8cb70b44dafaaa1614d5f4abf18f004a857490b29cc606513bb938f89bc4493"
+    },
+    {
+      "path": "data/registry-020-20261130.js",
+      "bytes": 3362678,
+      "sha256": "c9b4e36f62c29af1fb7c57e26bb1e330a5412cddfc07fee8ac0277342eac2387"
+    },
+    {
+      "path": "data/registry-021-20261130.js",
+      "bytes": 5867779,
+      "sha256": "8b9d385d02d27c49bf8d2060cb316ba651917fafb873e35710485cd96ebe30b0"
+    },
+    {
+      "path": "data/registry-022-20261130.js",
+      "bytes": 6983818,
+      "sha256": "74ec34c0968fdfc895e612db5e2c97b3001bd900b4a4308c1774bb399a6e1e66"
     },
     {
       "path": "data/registry-020-20261116.js",
@@ -132,19 +147,19 @@
       "sha256": "498ede12d9f9371028ed6b1d3bcfc83bbe08a26ff5ef4470640c286a56a50ae8"
     },
     {
-      "path": "data/registry-023-20261116.js",
-      "bytes": 8317484,
-      "sha256": "9415e59c97ae72adc7778fddfc17a4c42031c19ababea507a3c48473eb3b8b2a"
+      "path": "data/registry-026-20261130.js",
+      "bytes": 8387172,
+      "sha256": "32e367b936520e47d748cca50dae1f27d6b3dacf53149ca52519ccfefe06275b"
     },
     {
-      "path": "data/registry-024-20261116.js",
-      "bytes": 641557,
-      "sha256": "3375ce42007e6a601cc75ca3a8f749d059f2778c7ac48ebddcd898f35b9e25fe"
+      "path": "data/registry-027-20261130.js",
+      "bytes": 1677395,
+      "sha256": "8c15f3eb2b8da9ebb70254580e261990654dee20c349f90e9337a4f20142a884"
     },
     {
-      "path": "data/vision-base-20261116.js",
-      "bytes": 18354,
-      "sha256": "93fe94ed51acbfe7850ffd5c46b00f7bcc38a43efccbab6e4498015b865b9cae"
+      "path": "data/vision-base-20261130.js",
+      "bytes": 18557,
+      "sha256": "1af5cb56c474066e70773ebd3dd538e94a7714c5527249f9642f939f2366c08f"
     },
     {
       "path": "data/vision-s-000.js",
@@ -162,9 +177,9 @@
       "sha256": "742c3d5fcaa287f780f4f2ee482eea24efe2dfa78e401b32dc1580f586e7ebbb"
     },
     {
-      "path": "data/vision-s-003-20261116.js",
-      "bytes": 3788296,
-      "sha256": "cc047df085c97d3313856ffb6aacea6ce9b91a952bf475eef7cfcc59ff5f67e2"
+      "path": "data/vision-s-003-20261130.js",
+      "bytes": 5892112,
+      "sha256": "c991fcf9fb2aef0a1e4466d250ccd277403e9ad67eb2aa8bc7487b6160a84bd5"
     },
     {
       "path": "data/vision-items-000.js",
@@ -187,9 +202,9 @@
       "sha256": "8816a67e4a2dc4d39d8c3f6e7c64e48b625969e6d2ce1b4a3454dd0dffec8b1d"
     },
     {
-      "path": "data/vision-items-004-20261116.js",
-      "bytes": 1064300,
-      "sha256": "f0a343c5c48a8b8d61461fb90c26d7b9800da3580b875eb3a2c3143f113dc66f"
+      "path": "data/vision-items-004-20261130.js",
+      "bytes": 2847691,
+      "sha256": "f7a46db0e75ead623f24194cdde058cf8981a3e30c1871d0abeec515a6f9a018"
     },
     {
       "path": "data/table-images-base.js",
@@ -298,8 +313,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 958363,
-      "sha256": "5b36378c176cab142af2b49a49421793e3ba9d9195e9b1fe6ffe97aa673d4c28"
+      "bytes": 721435,
+      "sha256": "cc5fb7ce0b2013c2c5e40ad16ebdfc2688799b176c66922c2c10789f7bb6f74b"
     }
   ],
   "scriptsCompiled": 11,
