@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-30T05:02:40.745Z",
-  "release": "2026-11-30",
-  "source": "全球珠宝竞品调研工作台_20261130增量审核版.html",
-  "sourceBytes": 263942177,
-  "sourceSha256": "309d84bbe9cd82034da77bde5c6b5b1cac6f88bab5ee592004d581c4ae5239a4",
+  "generatedAt": "2026-12-04T09:49:27.034363+00:00",
+  "release": "2026-12-04",
+  "source": "全球珠宝竞品调研工作台_step1优化.html",
+  "sourceBytes": 266626510,
+  "sourceSha256": "211acb29576db93e1677ad2a0f6c4a86d96a729b2a3b0391083774a672d1fe1e",
   "sites": 70,
   "products": 44884,
   "visionS": 76192,
@@ -313,10 +313,12 @@
     },
     {
       "path": "index.html",
-      "bytes": 721435,
-      "sha256": "cc5fb7ce0b2013c2c5e40ad16ebdfc2688799b176c66922c2c10789f7bb6f74b"
+      "bytes": 782881,
+      "sha256": "c6a3de5538651d3f303efee98741ba1a5b256085fcf73ded08a83950ed1705c5"
     }
   ],
   "scriptsCompiled": 11,
-  "exactDataRoundTrip": true
+  "exactDataRoundTrip": true,
+  "catalogRelease": "2026-11-30",
+  "featureRelease": "2026-12-04-step1"
 }
