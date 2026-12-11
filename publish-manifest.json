@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T10:32:06.330206+00:00",
+  "generatedAt": "2026-12-11T10:36:25.002265+00:00",
   "release": "2026-12-11-step2",
   "source": "全球珠宝竞品调研工作台_step2优化.html",
   "sourceBytes": 221969290,
@@ -427,8 +427,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 732670,
-      "sha256": "deef0fe12fcd44b50a1cff802c04f586d503ba730934d8f60c376d4e940edc14"
+      "bytes": 732669,
+      "sha256": "a8dc6ccde39c1b022f1ea124d05599385232aefcf028d3c2e1e07b77a97be56b"
     }
   ]
 }
