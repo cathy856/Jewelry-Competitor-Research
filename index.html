@@ -1490,7 +1490,7 @@ const stepOne = (() => {
   function syncResults(items,chunk,page) {
     window._curRows=items.map(im=>im.vp || window.__fxLookupProduct(im));
     window.step2FiltersUpdated?.();
-    const note='当前筛选 '+items.length.toLocaleString()+' 件 · 仅展示有主图且未隐藏的商品 · 快照日期 '+(window.WB_VERSION_HISTORY?.updated_at||'2026-11-30');
+    const note='当前筛选 '+items.length.toLocaleString()+' 件 · 仅展示有主图且未隐藏的商品 · 快照日期 '+('2026-12-09');
     for(const id of ['s1GalleryCount','galHint'])if(byId(id))byId(id).textContent=note;
     if(shared && document.documentElement.classList.contains('s1-table')){
       window.state.page=page;window.state.per=24;
@@ -4215,7 +4215,7 @@ function kpiHTML(){
   var fresh=all.filter(function(p){ return m2.indexOf(String(p.date||'').slice(0,7))>=0; }).length;
   var k=function(l,v,s){ return '<div class="tk"><div class="tk-v">'+v+'</div><div class="tk-l">'+l+(s?'<div class="tk-s">'+s+'</div>':'')+'</div></div>'; };
   return '<div class="trend-kpis">'
-    + k('图片墙商品总量', all.length.toLocaleString(), '商品库更新于 '+(window.WB_VERSION_HISTORY?.updated_at||'2026-11-30'))
+    + k('图片墙商品总量', all.length.toLocaleString(), '商品库更新于 '+('2026-12-09'))
     + k('珠宝占比', (jw/all.length*100).toFixed(0)+'%', (all.length-jw)+' 服饰')
     + k('价格中位', prices.length?fmtUSD(medNum(prices)):'—', '')
     + k('带折扣占比', (disc/all.length*100).toFixed(0)+'%', disc+' 件')
