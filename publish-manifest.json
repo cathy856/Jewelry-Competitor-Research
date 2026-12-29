@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-25T10:23:41.065854+00:00",
-  "release": "2026-12-25-step4",
+  "generatedAt": "2026-12-29T02:43:25.002570+00:00",
+  "release": "2026-12-29-corrections",
   "source": "全球珠宝竞品调研工作台_Step4.html",
-  "sourceBytes": 274805217,
-  "sourceSha256": "aa387d1ae2afaf8eaa65acb7b05faac59d89a02ab23341bb99fd319cfaa4844b",
+  "sourceBytes": 274811444,
+  "sourceSha256": "c8e007649b122cf6750b3908b59997f0c09fc6c5b772f9395b5ef9c484de058f",
   "sites": 252,
   "products": 108384,
   "verified": 51010,
@@ -11,9 +11,9 @@
   "progressTotal": 121510,
   "files": [
     {
-      "path": "data/step4-a4706ea089f6e4037cc0.js",
-      "bytes": 2510336,
-      "sha256": "a4706ea089f6e4037cc04b40adb0bdf20cd75c4741e676635a996d2718e1e01e"
+      "path": "data/step4-ed769051bbeb1ff980e9.js",
+      "bytes": 2510406,
+      "sha256": "ed769051bbeb1ff980e9598bec363954f3463486577d89d171725bd62652c15a"
     },
     {
       "path": "data/step4-e8cc03d97647034ef082.js",
@@ -46,9 +46,9 @@
       "sha256": "a99842bbbc0c2a3ff913a01b450ba7d9697ca115bfd28da94d9f5af9ddd9fcc5"
     },
     {
-      "path": "data/step4-e4914e1c6457cc3d1738.js",
-      "bytes": 3312171,
-      "sha256": "e4914e1c6457cc3d1738923bb5b58c22ddb5ba94f9556464e32f2a7c495ec8a8"
+      "path": "data/step4-1b9efe2bc63ab1e9aecb.js",
+      "bytes": 3315406,
+      "sha256": "1b9efe2bc63ab1e9aecbad000cec8a5d9f218ac67f9bc8352ddae0410802611d"
     },
     {
       "path": "data/step4-261603820937bee06f5b.js",
@@ -56,9 +56,9 @@
       "sha256": "261603820937bee06f5b0d46da66c381f2a5f1d74f46e00224858fe7f197c370"
     },
     {
-      "path": "data/step4-b8714cae35f13763adaa.js",
-      "bytes": 2530530,
-      "sha256": "b8714cae35f13763adaaddff6f651531daf4d760174b7d7a96dacbf28a0d7f71"
+      "path": "data/step4-cbcc89461650ab83be50.js",
+      "bytes": 2530622,
+      "sha256": "cbcc89461650ab83be5027304363f3e5464d323efaf36f090f396ca9607701c9"
     },
     {
       "path": "data/step4-f1b5eb2478c11afb49b4.js",
@@ -146,9 +146,9 @@
       "sha256": "7553a4e27df7c422a24996a685f021762ff2a2c62f12a7c085f68c15004be6a3"
     },
     {
-      "path": "data/step4-4c7fa801f72ab6ad03f7.js",
-      "bytes": 5367722,
-      "sha256": "4c7fa801f72ab6ad03f7c0f0f108bac3d11cd6a9e3bc404c478e6645775eb78e"
+      "path": "data/step4-0096a5ecf549b00002f0.js",
+      "bytes": 5368250,
+      "sha256": "0096a5ecf549b00002f018a8fee7d3cc11c809107b97c49ffafbf5c9a3f2702b"
     },
     {
       "path": "data/step4-2aeb0f434ca869b47d1e.js",
@@ -181,9 +181,9 @@
       "sha256": "0c4fb8f3152f6c3a594a24d94bf27cce660a84965f6cce3db49d9d00e7418f89"
     },
     {
-      "path": "data/step4-46233e5361ea418a612b.js",
-      "bytes": 4501962,
-      "sha256": "46233e5361ea418a612b63819dda76e53b4dd4fce5f508494409c3f3d52b0ecc"
+      "path": "data/step4-f0847a6186a3f5db9da1.js",
+      "bytes": 4502486,
+      "sha256": "f0847a6186a3f5db9da127f8dc9c3d55a43a023469d6bd4c37fcc16051550f50"
     },
     {
       "path": "data/step4-ca08322f170e7e9c23ab.js",
@@ -236,9 +236,9 @@
       "sha256": "6c24f0df5c8857ad16d6619f0594f4bd62078b11e26d0180d26f868425c851e1"
     },
     {
-      "path": "data/step4-6c0813e7348aec014bd5.js",
-      "bytes": 2073511,
-      "sha256": "6c0813e7348aec014bd59dc566f23f7117a028c3a7fd5ff4a9f6f6687d7a4b86"
+      "path": "data/step4-9d32d10a1509fb7679e6.js",
+      "bytes": 2074235,
+      "sha256": "9d32d10a1509fb7679e618782dae14db3587414f739ef4982e9a0c477ff9ac33"
     },
     {
       "path": "data/step4-6b047b6d5030117328cd.js",
@@ -246,9 +246,9 @@
       "sha256": "6b047b6d5030117328cd6d90c1026a76ba67ff12831408671666a4126da2ff24"
     },
     {
-      "path": "data/step4-cd0e264ce0d8d4e22b14.js",
-      "bytes": 2445720,
-      "sha256": "cd0e264ce0d8d4e22b143bed6df9a5971dae7ec1d0295e51da509a1ebff26c48"
+      "path": "data/step4-6bf29c8f4b633c859d6f.js",
+      "bytes": 2445900,
+      "sha256": "6bf29c8f4b633c859d6f7e50e0e6c2206c1b7169163f4c8fd6128ecce2de020a"
     },
     {
       "path": "data/step4-86646783c20cdfa2154a.js",
@@ -336,14 +336,14 @@
       "sha256": "39dff296ca505a4da8d28a17108636ae7f94cf27997bfc85cfc957fac9978dcf"
     },
     {
-      "path": "data/step4-299d4878bf8e6d1758c8.js",
-      "bytes": 2966694,
-      "sha256": "299d4878bf8e6d1758c8bee285dee2952c8af80ca8762a238b2114864eb06f49"
+      "path": "data/step4-78157e6f7009ec169dee.js",
+      "bytes": 2966996,
+      "sha256": "78157e6f7009ec169deead29ed22940edf32f85aaec1fe9a648a4e83a7ea05a0"
     },
     {
-      "path": "data/step4-c58ddae17225e0372541.js",
-      "bytes": 3055071,
-      "sha256": "c58ddae17225e0372541838f5e758ef4691831a444997ee2846d731143d9f19a"
+      "path": "data/step4-6284f4941cbb2d013e1b.js",
+      "bytes": 3055211,
+      "sha256": "6284f4941cbb2d013e1b365203d7927bf33455b3e385e1bc6332c9b2b10481ff"
     },
     {
       "path": "data/step4-472719bccf9459636671.js",
@@ -351,9 +351,9 @@
       "sha256": "472719bccf9459636671a7a71121048e6901a4277ad166359891b559fb41c7a3"
     },
     {
-      "path": "data/step4-16c1600b28061d14e37d.js",
-      "bytes": 2846564,
-      "sha256": "16c1600b28061d14e37d95edb54cd038f53f0bacf66454f77301a828221bfd45"
+      "path": "data/step4-a7a5c5d94d88c184fa84.js",
+      "bytes": 2846996,
+      "sha256": "a7a5c5d94d88c184fa8468072862e8869a44fe24e323b337f535b6e61c25752f"
     },
     {
       "path": "data/step4-d42c4785953285dbaa82.js",
@@ -421,9 +421,9 @@
       "sha256": "db1a0015aecfed571f8e0bf45a7d1ebd5ed50fc9cda88b7e81edb42b8f2d0a1d"
     },
     {
-      "path": "data/step4-9168af023bcfb5ec766a.js",
-      "bytes": 7477273,
-      "sha256": "9168af023bcfb5ec766a7fcc05b881852891de5a0c1dbff75490ebb004746aed"
+      "path": "data/step4-48c4def9efedbf96470e.js",
+      "bytes": 7477571,
+      "sha256": "48c4def9efedbf96470e8e4ec761e2d85741588f74b2cf050d22bf7897029f9e"
     },
     {
       "path": "data/step4-dbd49568148f1a7b1864.js",
@@ -433,110 +433,38 @@
     {
       "path": "index.html",
       "bytes": 840041,
-      "sha256": "9465cf65b54a6082642b7d3a95c8c9894b0ebbcdd49d9981b5fa90b5b6f9ccdc"
+      "sha256": "ce871b63ecce03d545fa9126dd1bc60765044c43a1fdb1cf789ebfb0924040bd"
     }
   ],
   "compatibilityAssets": [
-    "data/step3-410612dd6872185a240b.js",
-    "data/step3-42cfa07a90b02dc37223.js",
-    "data/step3-fd17ef9e821d8c9a87e0.js",
-    "data/step3-3faf221aabd0ca748a47.js",
-    "data/step3-484283738ac2d2f0d312.js",
-    "data/step3-c491c0335d674aa8a7fe.js",
-    "data/step3-db4b037629e327db4e19.js",
-    "data/step3-72daf3c8d62024d5e332.js",
-    "data/step3-db50b507a894931c3717.js",
-    "data/step3-6aff11d69c45e1ecfebd.js",
-    "data/step3-0cf2d418395c76f8085e.js",
-    "data/step3-b2bf7d28797c0b065699.js",
-    "data/step3-fd4e01057a7c41a2debe.js",
-    "data/step3-80ed6fcfa481c7f9cca5.js",
-    "data/step3-98072c2a848d1b64e616.js",
-    "data/step3-298928906ca238767272.js",
-    "data/step3-84ae426ea0e9a97d4b3d.js",
-    "data/step3-d0e53d62e37f341b522b.js",
-    "data/step3-17be2dc92b971feee253.js",
-    "data/step3-90dab5b3546bc08d8669.js",
-    "data/step3-12090a48c7a0c8af864d.js",
-    "data/step3-bf2b977101e76650b504.js",
-    "data/step3-49a59d406d1180db473b.js",
-    "data/step3-0413cf2d5ab82e4d2c6f.js",
-    "data/step3-c225156accefbd3d2c10.js",
-    "data/step3-01c305d764f1d05c9396.js",
-    "data/step3-107989b38a004a649d98.js",
-    "data/step3-fb895d3316887605d025.js",
-    "data/step3-63be2806d58b0a159a25.js",
-    "data/step3-fc4acd866f6456e68df2.js",
-    "data/step3-6f3466656fc20c39019a.js",
-    "data/step3-510d843bee471e1aaadf.js",
-    "data/step3-5d711912cb945563856d.js",
-    "data/step3-ad837e139167635ea9a6.js",
-    "data/step3-fe06cd302732c203eacb.js",
-    "data/step3-20c05d951d7b3bf0864f.js",
-    "data/step3-f28f995058556e3d88d2.js",
-    "data/step3-d0c1dd2bdd1b4807655b.js",
-    "data/step3-bd3c98071271615910a0.js",
-    "data/step3-03c61ebc7e754b8268b0.js",
-    "data/step3-8ca0f568698d1ae5dbc8.js",
-    "data/step3-7cb906cf4e630d369520.js",
-    "data/step3-65be6a74034375af625c.js",
-    "data/step3-1b06c8afca2b2c072c50.js",
-    "data/step3-3e2b2cec8f2f588b519f.js",
-    "data/step3-583e9af896b073641f05.js",
-    "data/step3-4726054730817567863a.js",
-    "data/step3-5eb290ef9763a8c1571c.js",
-    "data/step3-d0dbcf11d9f9eccdad90.js",
-    "data/step3-8c4af6d9e0d5050b746c.js",
-    "data/step3-8727e85f8e5845cd1e37.js",
-    "data/step3-8ee1d7dc23bfa01bf240.js",
-    "data/step3-822c56af31ea2bc46af8.js",
-    "data/step3-8a64b6f4fecbf44a07a1.js",
-    "data/step3-3db67dfc8d5d20f44c0c.js",
-    "data/step3-ac73a81523e009f7b898.js",
-    "data/step3-b4c35fb23e722f76f8c2.js",
-    "data/step3-a51cb7b07b46fa6f8636.js",
-    "data/step3-ec7ae02a3fae11e40ad0.js",
-    "data/step3-81f98a3d595bd1360cd8.js",
-    "data/step3-7d57829a7a1f0d6c9e88.js",
-    "data/step3-5d012d4541ea28922d35.js",
-    "data/step3-7b24dc948ee4a141a067.js",
-    "data/step3-b310dfdbce9178648f69.js",
-    "data/step3-ca3c25a378d76edec8ba.js",
-    "data/step3-8c8b24d9e8fa79cd688d.js",
-    "data/step3-acf92899015f6b928214.js",
-    "data/step3-22841e112e8c1525206d.js",
-    "data/step3-caf81bda79a054cd3aee.js",
-    "data/step3-c4cb8d6f5c0356a59a32.js",
-    "data/step3-3c69f10b6cb261395c27.js",
-    "data/step3-6434e30494990e4c4857.js",
-    "data/step3-c8f5f33d762dd5f66ded.js",
-    "data/step3-700bf44b4f4b41adff52.js",
-    "data/step3-4fd97d66b0f0b4e1947d.js",
-    "data/step3-dd3652494ccb2f9ef761.js",
-    "data/step3-d1b39260b23bc6c45cdc.js",
-    "data/step3-f43e0426e7db5944fff6.js",
-    "data/step3-d7f64ba9cbaa88aaa8b9.js",
-    "data/step3-ac28a4678bac6c2a5726.js",
-    "data/step3-13d88e04a71ccd717dda.js",
-    "data/step3-b73a7094470caece4337.js",
-    "data/step3-8323e0d4c06177d56729.js",
-    "media/product-cache/678c0e8c3b7669f2763bd3ab9ab23c8144c2e563e85820e13f1f774276c58c23.jpg",
+    "data/step4-16c1600b28061d14e37d.js",
+    "data/step4-299d4878bf8e6d1758c8.js",
+    "data/step4-46233e5361ea418a612b.js",
+    "data/step4-4c7fa801f72ab6ad03f7.js",
+    "data/step4-6c0813e7348aec014bd5.js",
+    "data/step4-9168af023bcfb5ec766a.js",
+    "data/step4-a4706ea089f6e4037cc0.js",
+    "data/step4-b8714cae35f13763adaa.js",
+    "data/step4-c58ddae17225e0372541.js",
+    "data/step4-cd0e264ce0d8d4e22b14.js",
+    "data/step4-e4914e1c6457cc3d1738.js",
     "media/product-cache/23904e4a29909dd676c41487d457fd0c794ed075b5f53e45dc5981cf2ed5c358.jpg",
+    "media/product-cache/29a41656ec2ceb23f014643d7acead9657c39e22d8c7fca24a796b71f4320dae.jpg",
+    "media/product-cache/2e676ee28cf6f54994e2d2fe66e953635c3a7c6e732cc7fbb2264cc94eab10cc.jpg",
+    "media/product-cache/46daeee8b0d42ea9f2cfb5a489879a1074b61f6ea3eef09a260b066846194610.jpg",
+    "media/product-cache/4dc7f4d802cad14093576fd7948a48c9cb6b17c3d18c037cea5d2b31481079ac.jpg",
+    "media/product-cache/55926583a80b5e964304002ddb874e134961e1846a16e20cdcd1461951170d72.jpg",
+    "media/product-cache/5e56d0d9c249cb89a3187f2015ad7d9e2328341632972f63849066b4bad5d524.jpg",
+    "media/product-cache/62c43ce9c60b519b0926d481aafe312a6de7b0680e3653d9562ebc581a93b171.jpg",
+    "media/product-cache/678c0e8c3b7669f2763bd3ab9ab23c8144c2e563e85820e13f1f774276c58c23.jpg",
+    "media/product-cache/701c33a2a07b71c6eae88a2ab674a8c4a8c44a69c32b02b0e041e52bc1292d72.jpg",
+    "media/product-cache/7937c4697956dd348e8ef26d91e9f6682d61b9e70731ae8056141a0f02d7d059.jpg",
+    "media/product-cache/81723acbdc5c66b968335f02423824e43b7b8812647acb7a2ecaffbfb3718615.jpg",
+    "media/product-cache/8258420563675cbb554d522ef020dabe853cc6bfc51786068e026540de484ebe.jpg",
+    "media/product-cache/8b6d021b4e8cf7197da32a5dcab18784be264f7b5302af5644063d7956269a70.jpg",
     "media/product-cache/90fc3404dfb74f6714baab68ead42bdfc2cd5ec4ebfc3f898a33eebcdc3a1673.jpg",
     "media/product-cache/a1d0eb29e8bd9314d32860a2ef02774b1a4f51c177ea3bcf83e6468eb5c0e44b.jpg",
-    "media/product-cache/f90e1822fb546a25392a7af124985f04c40ee39185ea991fc146a1a9616a5ad4.jpg",
-    "media/product-cache/4dc7f4d802cad14093576fd7948a48c9cb6b17c3d18c037cea5d2b31481079ac.jpg",
-    "media/product-cache/5e56d0d9c249cb89a3187f2015ad7d9e2328341632972f63849066b4bad5d524.jpg",
-    "media/product-cache/55926583a80b5e964304002ddb874e134961e1846a16e20cdcd1461951170d72.jpg",
-    "media/product-cache/81723acbdc5c66b968335f02423824e43b7b8812647acb7a2ecaffbfb3718615.jpg",
     "media/product-cache/c1aa3c832e5dbd461a48e0f1df134c2a16aafb3f2bcc9fe880abe5368a2edbaa.jpg",
-    "media/product-cache/2e676ee28cf6f54994e2d2fe66e953635c3a7c6e732cc7fbb2264cc94eab10cc.jpg",
-    "media/product-cache/62c43ce9c60b519b0926d481aafe312a6de7b0680e3653d9562ebc581a93b171.jpg",
-    "media/product-cache/8258420563675cbb554d522ef020dabe853cc6bfc51786068e026540de484ebe.jpg",
-    "media/product-cache/46daeee8b0d42ea9f2cfb5a489879a1074b61f6ea3eef09a260b066846194610.jpg",
-    "media/product-cache/29a41656ec2ceb23f014643d7acead9657c39e22d8c7fca24a796b71f4320dae.jpg",
-    "media/product-cache/701c33a2a07b71c6eae88a2ab674a8c4a8c44a69c32b02b0e041e52bc1292d72.jpg",
-    "media/product-cache/8b6d021b4e8cf7197da32a5dcab18784be264f7b5302af5644063d7956269a70.jpg",
-    "media/product-cache/7937c4697956dd348e8ef26d91e9f6682d61b9e70731ae8056141a0f02d7d059.jpg"
+    "media/product-cache/f90e1822fb546a25392a7af124985f04c40ee39185ea991fc146a1a9616a5ad4.jpg"
   ]
 }
