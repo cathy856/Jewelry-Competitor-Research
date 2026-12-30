@@ -7087,7 +7087,7 @@ var VISION_PAYLOAD = window.__PUB_VISION__;
     var base=window.renderRows;if(!base||base._fx0918)return;
     function simpleRows(rows){
       window._fxRows=rows||[];base.apply(this,arguments);
-      var columns=[['star','标记'],['country','国家'],['site','来源站'],['link','链接'],['category','商品品类'],['image','图'],['name','品名'],['usd','折算美元(USD)'],['native','官网原价'],['discount','折扣'],['tags','标签说明'],['details','详细介绍'],['date','上架时间']];
+      var columns=[['star','标记'],['country','国家'],['site','来源站'],['link','链接'],['category','商品品类'],['image','图'],['name','品名'],['usd','折算美元(USD)'],['native','官网售价'],['discount','折扣'],['tags','标签说明'],['details','详细介绍'],['date','上架时间']];
       var head=q('#dataPanel table thead tr');if(head)head.innerHTML=columns.map(function(c){return '<th data-wb-col="'+c[0]+'">'+c[1]+'</th>'}).join('');
       qa('#ptBody tr').forEach(function(tr,i){
         var p=(rows||[])[i];if(!p)return;var cells={};Array.prototype.forEach.call(tr.children,function(cell){if(cell.dataset.wbCol)cells[cell.dataset.wbCol]=cell});
@@ -7376,7 +7376,7 @@ var VISION_PAYLOAD = window.__PUB_VISION__;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',function(){setTimeout(refresh,300)});
   else setTimeout(refresh,300);
 })();
-</script><script src="data/step4-48c4def9efedbf96470e.js"></script>
+</script><script src="data/step4-e13cf677899872a241b4.js"></script>
 <script>(function(){
   'use strict';
   var h=window.WB_VERSION_HISTORY;if(!h)return;
@@ -7715,10 +7715,10 @@ function download(filename,obj){const blob=new Blob([JSON.stringify(obj,null,2)]
 function csv(p){return [bundle(p),price(p)||'可排行',(notes[p.url]||[]).map(n=>n.kind+' · '+n.text).join(' | '),meta(p)[4]?'重复收录':meta(p)[3]?'同站同名待查':'']}
 function original(p){
  const cur=p.source_currency||p.currency||'币种待核';
- return p.price>0?cur+' '+num(p.price):'原价待核'
+ return p.price>0?cur+' '+num(p.price):'售价待核'
 }
 function money(p){return p.priceUSD>0?'$'+num(p.priceUSD):'美元待核'}
-function dual(p){return '原价 '+original(p)+' · '+(p.priceUSD>0?'折算 USD '+num(p.priceUSD):'美元待核')+(price(p)?' · '+price(p):'')}
+function dual(p){return '官网售价 '+original(p)+' · '+(p.priceUSD>0?'折算 USD '+num(p.priceUSD):'美元待核')+(price(p)?' · '+price(p):'')}
 function combo(p,mini=false){
  const b=B('',()=>{if(!compare.includes(p.url)&&compare.length===4)return msg('最多对比 4 款，请先移除一款。');if(!allowed(p))return msg('请先恢复商品或站点');flip(compare,p.url);save();sync()});
  b.dataset.rcompare=p.url;b.dataset.mini=mini?'1':'';showCombo(b);return b
@@ -7742,7 +7742,7 @@ function comparison(){
  const tr=(title,fn)=>{const r=t.insertRow();r.append(E('th','',title));for(const p of ps){const c=r.insertCell(),x=fn(p);if(x instanceof Node)c.append(x);else c.textContent=x||'—'}};
  tr('商品',p=>{const d=E('div','r-stack');d.append(photo(p,true),E('strong','',name(p)),row(link(p.url),B('移除',()=>{flip(compare,p.url);save();sync();open(comparison,true)})),B('标注与相似款',()=>research(p)));return d});
  tr('品牌 / 来源站',p=>p.brand+' · '+p.domain);tr('品类 / 组合',p=>[p.s2?.category?.join(' / ')||p.cat,bundle(p),...(p.s2?.subcategory||[])].filter(Boolean).join(' · '));
- tr('官网原价',original);tr('折算 USD',p=>money(p)+(price(p)?' · '+price(p):''));tr('上架时间',p=>p.date?.slice(0,10));
+ tr('官网售价',original);tr('折算 USD',p=>money(p)+(price(p)?' · '+price(p):''));tr('上架时间',p=>p.date?.slice(0,10));
  for(const k of ['material','gem','finish','element','craft','style'])tr(STEP2.dims[k].name,p=>p.s2?.[k]?.join(' / '));
  tr('Shopify 站内热销排名',p=>RK.fmt(p));tr('产品表现',p=>p.s2.performance?.join(' / '));tr('穿刺部位',p=>p.s2.position?.join(' / '));tr('穿刺结构',p=>p.s2.structure?.join(' / '));tr('规格',p=>p.parameters_zh||p.parameters_raw||Object.entries(p.spec||{}).map(([k,v])=>v+k).join(' / '));
  tr('本轮核查',p=>p.basis4);tr('主图复核',p=>meta(p)[6]);tr('我的标注',p=>csv(p)[2]);tr('打标依据',p=>p.reviewed?'真图已复核':'官网字段初标')
@@ -7768,7 +7768,7 @@ function decorate(chunk){
   const target=table?el.querySelector('[data-wb-col="name"]'):el;if(!target)return;
   if(!table){
    const info=row(E('b','',p.brand||p.domain));
-   const prices=row(E('span','r-original','原价 '+original(p)),E('strong','',p.priceUSD>0?'USD '+num(p.priceUSD):'美元待核'));
+   const prices=row(E('span','r-original','官网售价 '+original(p)),E('strong','',p.priceUSD>0?'USD '+num(p.priceUSD):'美元待核'));
    prices.className='r-prices';if(price(p))info.append(E('span','r-warn','价格待核'));
    info.append(prices);info.className='r-meta';info.title=name(p)+' · '+p.domain+' · '+dual(p);target.append(info);
   }else{
@@ -7805,7 +7805,7 @@ function research(p){
    ch.onchange=()=>{fix[p.url]=ch.value;status.textContent='本机修正';save();refresh()};
    right.append(row(E('strong','','链坠组合'),ch,status,B('还原',()=>{delete fix[p.url];ch.value=bundle(p);status.textContent=comboHint(p);save();refresh()},'r-plain')))
   }
-  if(price(p))right.append(E('p','r-help','快照原价 · '+[p.currency||'币种缺失',p.price??'无',p.priceUSD!=null?'折算 $'+num(p.priceUSD):'无美元折算价'].join('　')+'　· 不参与价格排序'));
+  if(price(p))right.append(E('p','r-help','快照售价 · '+[p.currency||'币种缺失',p.price??'无',p.priceUSD!=null?'折算 $'+num(p.priceUSD):'无美元折算价'].join('　')+'　· 不参与价格排序'));
   if(meta(p)[6])right.append(E('p','r-help','主图复核记录 · '+meta(p)[6]));
   const detail=E('details','r-source');detail.append(E('summary','','查看规格与随附说明'),E('p','',[p.name,p.parameters_zh,p.description_zh,p.detail_raw||p.desc].filter(Boolean).join('\n')||'源站未提供说明'));right.append(detail);
   let point=null,edit=-1;

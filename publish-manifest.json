@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-29T02:43:25.002570+00:00",
-  "release": "2026-12-29-corrections",
+  "generatedAt": "2026-12-30T01:02:50.668467+00:00",
+  "release": "2026-12-30-price-label",
   "source": "全球珠宝竞品调研工作台_Step4.html",
-  "sourceBytes": 274811444,
-  "sourceSha256": "c8e007649b122cf6750b3908b59997f0c09fc6c5b772f9395b5ef9c484de058f",
+  "sourceBytes": 274811456,
+  "sourceSha256": "255a3865f8c9a96af498504279522ba31a22b2fb268ef53ce53d0cabc90f2fe6",
   "sites": 252,
   "products": 108384,
   "verified": 51010,
@@ -421,9 +421,9 @@
       "sha256": "db1a0015aecfed571f8e0bf45a7d1ebd5ed50fc9cda88b7e81edb42b8f2d0a1d"
     },
     {
-      "path": "data/step4-48c4def9efedbf96470e.js",
-      "bytes": 7477571,
-      "sha256": "48c4def9efedbf96470e8e4ec761e2d85741588f74b2cf050d22bf7897029f9e"
+      "path": "data/step4-e13cf677899872a241b4.js",
+      "bytes": 7477804,
+      "sha256": "e13cf677899872a241b49be5cb032e454715c87eb3db3d48d7c48b1eb89e6680"
     },
     {
       "path": "data/step4-dbd49568148f1a7b1864.js",
@@ -432,14 +432,15 @@
     },
     {
       "path": "index.html",
-      "bytes": 840041,
-      "sha256": "ce871b63ecce03d545fa9126dd1bc60765044c43a1fdb1cf789ebfb0924040bd"
+      "bytes": 840053,
+      "sha256": "be302bbb17e8ad4679f6741608af0bcf6d6ebacdd6fd8dfadb4c4812b64d9939"
     }
   ],
   "compatibilityAssets": [
     "data/step4-16c1600b28061d14e37d.js",
     "data/step4-299d4878bf8e6d1758c8.js",
     "data/step4-46233e5361ea418a612b.js",
+    "data/step4-48c4def9efedbf96470e.js",
     "data/step4-4c7fa801f72ab6ad03f7.js",
     "data/step4-6c0813e7348aec014bd5.js",
     "data/step4-9168af023bcfb5ec766a.js",
