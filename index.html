@@ -46,7 +46,7 @@
 
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>全球珠宝竞品调研工作台 · Step 6.2 搜图与选款</title>
+<title>全球珠宝竞品调研工作台 · Step 6.3 商品文字搜索</title>
 <style>
   :root {
     --bg: #f8fafc;
@@ -1836,7 +1836,7 @@ html.s1-table #step2Filters #galPureBtn,html:not(.s1-table) #step2Filters .s1-ex
 .d4{width:min(1050px,92vw);max-height:80vh;border:none;border-radius:15px;padding:0 22px 20px;color:#173956;font:14px/1.6 "Microsoft Yahei",sans-serif}
 .d4::backdrop{background:#08244077}.d4 header{position:sticky;top:0;background:white;padding:16px 0;justify-content:space-between;font-size:17px;border-bottom:1px solid #dbe6f4}
 .d4 table{width:100%;border-collapse:collapse;font-size:13px}.d4 td,.d4 th{padding:8px;text-align:left;border-bottom:1px solid #e4ecf5}.d4 th{background:#f1f6fc;white-space:nowrap}.d4 a{color:#1463af}.d4 label{display:inline-block;margin-right:8px}.d4 td:last-child{min-width:90px}.d4 hr{border:0;border-bottom:1px solid #deebfa;margin:15px 0}
-</style><body><div id="step2Startup" role="status"><strong>全球珠宝竞品调研工作台</strong><span>Step 6.2 搜图与选款 · 正在载入 108,384 件饰品与研究工具，请稍候…</span></div>
+</style><body><div id="step2Startup" role="status"><strong>全球珠宝竞品调研工作台</strong><span>Step 6.3 商品文字搜索 · 正在载入 108,384 件饰品与研究工具，请稍候…</span></div>
 <script>
 window.step2ShowWorkbench = function () {
   if (!window.__fxFastPagedGallery || !document.querySelector('#step2Filters') ||
@@ -4638,7 +4638,7 @@ function sortItems(arr){
     return va ? (b.price-a.price) : 0;
   });
   else if(galSort==='dateDesc') arr.sort(function(a,b){ return dateKey(b).localeCompare(dateKey(a)); });
-  else if(galSort==='motif55') window.motif55.order(arr,galQ,dateKey);
+  else if(galSort==='motif55') window.text63.order(arr,galQ,dateKey);
 }
 function renderStyleTabs(){
   var pool = galPool();
@@ -6924,50 +6924,213 @@ window.motif55=(()=>{
   return score
  }
  function allows(p,plan){return plan.concepts.every(g=>match(p,g))}
- function describe(plan){
-  return plan.concepts.map(g=>g.words.slice(0,3).join(' / ')+(g.words.includes('flower')?' / Flower':'')).join('　＋　')
+ return {plan,allows,vocabulary:groups}
+})();
+// Product search in the shared list and gallery. Image retrieval uses the original vocabulary.
+window.text63=(base=>{
+ const normalize=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[‐‑–—]/g,'-').replace(/[’‘]/g,"'").trim().replace(/\s+/g,' ');
+ const make=(label,words,hit,labels,deny=null)=>({label,words:words.split(' '),hit,tags:new Set(labels.split(' ')),deny,strip:deny&&new RegExp(deny,'gi')});
+ const extra=[
+  make('闪电','闪电 雷电 电闪 lightning thunderbolt thunderbolts ⚡',/闪电(?!侠)|雷电|⚡|\b(?:lightning(?:[ -]?bolts?)?|thunder[ -]?bolts?|rayo|blitz)\b|稲妻|イナズマ/i,'闪电 雷电 闪电形 闪电符号',/闪电侠|螺栓|\b(?:bolt[ -]?clasps?|nuts? (?:and|&) bolts?|thunderbirds?)\b/i),
+  make('雪花','雪花 雪花形 snowflake snowflakes',/雪花(?!莲|蓮|石)|雪の結晶|\bsnow[ -]?flakes?\b/i,'雪花 雪花形 雪花型',/雪花莲|雪花蓮|雪花石|\bsnowdrops?\b/i),
+  make('骷髅','骷髅 骷髅头 skull skulls',/骷髅|\bskulls?\b|スカル/i,'骷髅 骷髅头'),
+  make('太阳','太阳 太阳形 sun suns',/太阳(?!花|石|镜|眼镜)|\bsuns?\b/i,'太阳 太阳形',/太阳花|太阳石|太阳眼镜|\bsunflowers?\b/i),
+  make('翅膀','翅膀 羽翼 wing wings',/翅膀|羽翼|天使翼|\bwings?\b/i,'翅膀 羽翼 翼形 天使翅膀'),
+  make('羽毛','羽毛 羽毛形 feather feathers',/羽毛|\bfeathers?\b/i,'羽毛 羽毛形'),
+  make('无限符号','无限符号 无限结 无穷符号 infinity ∞',/无限符号|无限结|无穷符号|∞|\binfinity\b/i,'无限符号 无限结 无限 无穷符号'),
+  make('贝壳','贝壳 海贝 seashell seashells',/贝壳(?!珍珠|粉)|海贝|\b(?:sea[ -]?)?shells?\b(?![ -]?(?:pearls?|inlay))/i,'贝壳 海贝'),
+  make('指南针','指南针 罗盘 compass compasses',/指南针|罗盘|\bcompass(?:es)?\b/i,'罗盘 指南针'),
+  make('恶魔之眼','恶魔之眼 恶魔眼 邪眼 evil-eye',/恶魔之眼|恶魔眼|邪眼|\bevil[ -]?eyes?\b/i,'恶魔之眼 恶魔眼 邪眼'),
+  make('天使','天使 angel angels',/天使(?!数字)|\bangels?\b(?![ -]?numbers?)/i,'天使 小天使',/天使数字|\bangel[ -]numbers?\b/i),
+  make('海星','海星 starfish',/海星|\bstarfish\b/i,'海星 星鱼'),
+  make('蛇','蛇 蛇形 蛇头 serpent serpents snake snakes',/蛇(?!骨|链|纹|皮)|\b(?:snakes?|serpents?)\b(?![ -]?(?:chain|skin|print))/i,'蛇 蛇形 蛇头',/蛇骨链|蛇链|蛇皮|蛇纹|\bsnake[ -]?(?:chains?|skin|print)\b/i),
+  make('龙','龙 龙形 巨龙 dragon dragons',/龙(?!虾|凤扣|骨链)|\bdragons?\b/i,'龙 龙形 巨龙',/龙虾|尼龙|水龙头|恐龙|沙龙|龙骨链|乌龙|珐琅龙虾/i)
+ ];
+ const aliases=new Map();
+ for(const g of base.concat(extra))for(const w of g.words)aliases.set(w,g);
+ aliases.set('星',aliases.get('星星'));
+ aliases.set('四叶幸运草',aliases.get('四叶草'));
+ const cats=new Map();
+ for(const pair of ['戒指 指环 ring rings','项链 necklace necklaces','耳饰 earrings earring','手链 bracelet bracelets','脚链 anklet anklets','吊坠 pendant pendants','穿刺','首饰套装','首饰配件']){
+  const a=pair.split(' ');for(const t of a)cats.set(t,a[0])
  }
- // Preserve the user's explicit sort. Auto-switch only while an element
- // query is active, and restore the previous order on clear.
- let manual=false;
+ const other='手镯 手串 耳环 耳钉 耳坠 胸针 套装 配件 挂坠 项圈 颈链 耳圈 手环 手绳 耳夹 耳扣 链坠 手饰 项饰 珠宝 钻石 珍珠 黄金 真金 白金 纯银 银色 金色 铂金 玫瑰金 锆石 水晶 彩色 925银 s925 18k金 14k金 10k金 9k金 24k金 18k 14k 10k 9k 24k'.split(' ');
+ const vocab=[...aliases.keys(),...cats.keys(),...other].sort((a,b)=>b.length-a.length);
+ // Parse a joined phrase only when every character belongs to a known term.
+ function split(w){
+  if(w.length>44||!/[一-龥]/.test(w)||aliases.has(w)||cats.has(w))return [w];
+  const parts=[];
+  for(let i=0;i<w.length;){
+   const k=vocab.find(k=>w.startsWith(k,i));if(!k)return [w];
+   parts.push(k);i+=k.length
+  }
+  return parts
+ }
+ const brandKey=s=>normalize(s).replace(/[\s.&'’-]/g,'');
+ let brands,active,strict=false,manual=false;
+ function plan(raw){
+  const q=normalize(raw);
+  if(active?.q===q)return active;
+  if(!brands&&q)brands=[...new Set((window.FULL_GALLERY||[]).map(i=>normalize(i.vp?.brand)).filter(Boolean))].sort((a,b)=>b.length-a.length);
+  let part=q,brand='';
+  if(q){
+   // Reserve known brand phrases, notably Chrome Hearts. Do not parse their words as design elements.
+   const words=q.split(' ');
+   for(let n=Math.min(words.length,7);n>0;n--){
+    const head=words.slice(0,n).join(' '),key=brandKey(head);
+    const b=brands.find(b=>b===head||key.length>=4&&brandKey(b)===key);
+    if(b){brand=b;part=words.slice(n).join(' ');break}
+   }
+   if(!brand)for(const b of brands){
+    const i=q.indexOf(b);if(i<0||b.length<3)continue;
+    const l=q.slice(0,i),r=q.slice(i+b.length);
+    if((!l||/[\s一-龥]$/.test(l))&&(!r||/^[\s一-龥]/.test(r))){brand=b;part=l+' '+r;break}
+   }
+  }
+  part=part.replace(/\blightning[ -]?bolts?\b|\bthunder[ -]bolts?\b/g,'lightning')
+   .replace(/\bsnow[ -]flakes?\b/g,'snowflake').replace(/\bevil eyes?\b/g,'evil-eye')
+   .replace(/\b(?:four|4)[ -]?leaf[ -]?clovers?\b/g,'四叶草');
+  const tokens=[...new Set(part.split(/[\s,，;；|｜/+、]+/).filter(Boolean).flatMap(split))];
+  const concepts=[...new Set(tokens.map(w=>aliases.get(w)).filter(Boolean))];
+  const types=[...new Set(tokens.map(w=>cats.get(w)).filter(Boolean))];
+  const rest=tokens.filter(w=>!aliases.has(w)&&!cats.has(w));
+  strict=false;
+  return active={q,brand,concepts,types,rest,cache:new WeakMap(),summary:concepts.map(g=>g.label).join('、'),on:!!(concepts.length||brand||types.length||rest.length)}
+ }
+ function motif(p,g){
+  const original=p.name||'',zh=p.name_zh||p.name_cn||'';
+  const evidence=s=>g.hit.exec(g.strip?s.replace(g.strip,' '):s)?.[0]?.trim();
+  const tag=p.s2?.element?.find(t=>g.tags.has(t));
+  const main=evidence(original),hit=main||evidence(zh)||(p.name_cn&&p.name_cn!==zh&&evidence(p.name_cn));
+  if(hit)return {title:true,score:100+Number(!!main)*6+Number(!!tag)*3,hit,tag};
+  if(!tag||g.deny?.test(original+' '+zh))return null;
+  // Original text corroborates an existing tag. It never creates a match by itself.
+  const detail=String(p.detail_raw||p.desc||'').replace(/lightning[ -](?:fast|quick|speed|delivery|shipping)\b/gi,' ');
+  const proof=evidence(detail);
+  if(proof)return {score:40,raw:true,hit:proof,tag};
+  // Long lists can include other variants. A title reference is always stronger.
+  return {score:Math.max(1,10-(p.s2.element.length||1)),tag}
+ }
+ function includes(text,w){
+  if(text.includes(w))return true;
+  // A karat number is searchable across different naming conventions.
+  return /^\d{1,2}k金?$/.test(w)&&new RegExp('(?:^|[^0-9])'+parseInt(w,10)+'[ -]?(?:k(?:arat)?|ct)(?![a-z])','i').test(text)
+ }
+ const sections=new WeakMap();
+ function fields(p){
+  let row=sections.get(p);if(row)return row;
+  row=[normalize(p.name),normalize(p.name_zh||p.name_cn),normalize(p.brand),normalize(p.domain),
+   normalize([p.cat,...Object.values(p.s2||{}).flat(),p.vStyle,p.vTheme,p.vStructure,p.vCraft,p.vMaterial].flat().filter(Boolean).join(' '))];
+  sections.set(p,row);return row
+ }
+ // Cache only this query's scores. No serialized catalogue edits or full-catalogue reindexing.
+ function evaluate(p,m){
+  if(m.brand&&normalize(p.brand)!==m.brand)return null;
+  if(m.types.some(c=>p.cat!==c&&!p.s2?.category?.includes(c)))return null;
+  let score=0,source='',strong=true,notes=[],wordHits=0,hasTagOnly=false;
+  for(const g of m.concepts){
+   const f=motif(p,g);if(!f)return null;
+   if(!f.title){strong=false;if(!f.raw)hasTagOnly=true}
+   score+=f.score;notes.push(f.hit||f.tag)
+  }
+  if(m.rest.length){
+   const f=fields(p);
+   for(const w of m.rest){
+    const i=f.findIndex(value=>includes(value,w));if(i<0)return null;
+    const inName=i<2;
+    wordHits+=+inName;score+=inName?9:i<4?7:1;
+    if(!source||!inName)source=['品名','品名','品牌','来源站点','分类与标签'][i]
+   }
+   const exact=f[0]===m.q||f[1]===m.q;
+   if(exact)score+=50;
+   else if(f[0].includes(m.q)||f[1].includes(m.q))score+=18;
+   if(!m.concepts.length&&wordHits&&wordHits!==m.rest.length)source='组合匹配'
+  }
+  if(m.concepts.length)source=strong?'品名命中':!hasTagOnly?'原文与标签':m.concepts.length>1?'含标签参考':'仅标签参考';
+  else if(!source)source=m.brand?'品牌':'品类';
+  const evidence=notes.length?notes.join('、'):source==='品牌'?p.brand:source==='品类'?m.types.join('、'):m.rest.join(' ');
+  return {score,strong,source,evidence,hasTagOnly}
+ }
+ function info(p,m=active){
+  if(!m?.on)return null;
+  if(!m.cache.has(p))m.cache.set(p,evaluate(p,m));
+  return m.cache.get(p)
+ }
+ function allows(p,m){
+  const hit=info(p,m);return !!hit&&(!strict||hit.strong)
+ }
  function orderFor(q,select){
   if(!select)return;
-  const active=!!plan(q).summary;
+  const m=plan(q);
   let opt=select.querySelector('[value="motif55"]');
   if(!select.dataset.motifSort){
    select.dataset.motifSort='1';
    select.addEventListener('change',()=>{manual=select.value!=='motif55'},true);
-   document.getElementById('galResetBtn')?.addEventListener('click',()=>{manual=false},true)
+   document.getElementById('galResetBtn')?.addEventListener('click',()=>{manual=false;strict=false},true)
   }
-  if(active){
-   if(!opt){opt=new Option('元素相关度','motif55');select.add(opt,0)}
+  if(m.on){
+   if(!opt){opt=new Option('搜索相关度','motif55');select.add(opt,0)}
    if(!manual&&window.galSort==='dateDesc')window.galSort=select.value='motif55'
-  }else if(opt){
+  }else{
    if(window.galSort==='motif55')window.galSort=select.value='dateDesc';
-   opt.remove()
+   if(window.galSort==='dateDesc')manual=false;
+   opt?.remove()
   }
  }
  function order(arr,q,dateKey){
-  const {concepts}=plan(q),values=new Map();
-  for(const im of arr)values.set(im,concepts.reduce((total,g)=>total+match(im.vp||im,g),0));
-  arr.sort((a,b)=>values.get(b)-values.get(a)||dateKey(b).localeCompare(dateKey(a)))
+  const m=plan(q),rank=im=>info(im.vp||im,m);
+  arr.sort((a,b)=>{
+   const x=rank(a),y=rank(b);
+   return Number(y.strong)-Number(x.strong)||Number(x.hasTagOnly)-Number(y.hasTagOnly)||y.score-x.score||dateKey(b).localeCompare(dateKey(a))
+  })
  }
- return {plan,allows,describe,orderFor,order}
-})();
+ function describe(m){
+  return m.concepts.map(g=>[g.label,...g.words.filter(w=>w!==g.label&&/^[a-z]/.test(w)).slice(0,1)].join(' / ')).join(' ＋ ')
+ }
+ function caption(box){
+  const m=plan(window.galQ);
+  const prev=box.querySelector('.motif55');
+  if(!m.summary){prev?.remove();return}
+  if(prev?.dataset.q===m.q)return;
+  prev?.remove();
+  const span=document.createElement('span');span.className='motif55';span.dataset.q=m.q;
+  const note=document.createElement('span');note.textContent='同义匹配 · '+describe(m);
+  const label=document.createElement('label'),input=document.createElement('input');
+  label.title='只保留中英文品名中能找到全部所搜元素的商品，其他关键词仍须同时满足';
+  input.type='checkbox';input.id='titleOnly63';input.checked=strict;
+  input.onchange=()=>{strict=input.checked;window._fxGalleryPage=1;window.renderGallery()};
+  label.append(input,'仅看品名命中');span.append(note,label);box.append(span)
+ }
+ function decorate(chunk){
+  const m=active;if(!m?.on)return;
+  const count=document.getElementById('s1GalleryCount');
+  if(m.summary&&count){
+   const rows=window._curRows;
+   let n=0,proof=0;
+   for(const p of rows){const h=info(p);if(h.strong)n++;else if(!h.hasTagOnly)proof++}
+   const weak=rows.length-n-proof;
+   const label=document.createElement('span');label.className='summary63';label.setAttribute('role','status');
+   label.textContent=!rows.length?(strict?'暂无品名命中，可取消「仅看品名命中」':'可减少关键词或放宽筛选'):
+    [n?'品名命中 '+n+' 件':'品名未命中',proof?'原文与标签 '+proof+' 件':'',weak?'仅标签参考 '+weak+' 件':''].filter(Boolean).join(' · ');
+   count.append(label)
+  }
+  const table=document.documentElement.classList.contains('s1-table');
+  const nodes=document.querySelectorAll(table?'#ptBody tr [data-wb-col="name"]':'#galleryGrid .img-card .r-meta');
+  nodes.forEach((node,i)=>{
+   const p=chunk[i]?.vp,hit=p&&info(p);if(!hit)return;
+   const tag=document.createElement('span');
+   tag.className='reason63'+(hit.hasTagOnly?' weak63':hit.strong?'':' raw63');tag.dataset.match=hit.strong?'direct':hit.hasTagOnly?'tag':'raw';
+   tag.textContent=hit.source+' · '+hit.evidence;
+   tag.title=tag.textContent+'　'+(p.name_zh||p.name||'')+(hit.strong?'':'　品名未能确认全部元素，请核对商品图片');
+   node.append(tag)
+  })
+ }
+ return {plan,allows,orderFor,order,caption,decorate}
+})(window.motif55.vocabulary);
 
-    window.galQueryTerms = function(q){
-      q=String(q||'').trim().toLowerCase(); if(!q) return [];
-      var manual=q.split(/[\s,，;；|｜/+]+/).filter(Boolean), known=[];
-      Object.keys(V_ICON).concat(Object.keys(V_ROUTE),Object.keys(V_ROUTE).map(function(k){return V_ROUTE[k];})).forEach(function(v){ v=String(v).toLowerCase(); if(v&&q.indexOf(v)>=0&&known.indexOf(v)<0) known.push(v); });
-      // 未被词表识别的残余文本仍以完整词组匹配，避免弱化自由搜索。
-      var residual=q; known.forEach(function(v){residual=residual.split(v).join('');}); residual=residual.replace(/[\s,，;；|｜/+]+/g,'');
-      var freeTerms=(manual.length>1 || !known.length) ? manual.filter(function(v){return known.indexOf(v)<0;}) : [];
-      return known.concat(freeTerms).concat(residual&&known.length?[residual]:[]).filter(function(v,i,a){return v&&a.indexOf(v)===i;});
-    };
     window.galPoolFor = function(src, ignoreDim){
       var q = (window.galQ || '').toLowerCase(), min = window.galMin === '' ? NaN : parseFloat(window.galMin), max = window.galMax === '' ? NaN : parseFloat(window.galMax);
-      var motif=window.motif55.plan(q);
-      var terms=motif.concepts.length?motif.rest.flatMap(t=>window.galQueryTerms(t)):window.galQueryTerms(q);
+      var query=window.text63.plan(q);
       return src.filter(function(im){
         var p = im.vp || {};
         if (window.galSite && im.domain !== window.galSite) return false;
@@ -6975,9 +7138,7 @@ window.motif55=(()=>{
         if (window.galCat && im.cat !== window.galCat) return false;
         if (window.galStar && !(window.isStar && window.isStar(im.url))) return false;
     if (window.__wbGalleryNewOnly && !window.isNewWorkbenchProduct(im)) return false;
-        if(motif.concepts.length&&!window.motif55.allows(p,motif)) return false;
-        if(terms.length){var hay = [im.alt, im.vp?.name_zh, im.vp?.name_cn, p.brand, im.domain, im.cat, ...Object.values(p.s2||{}).flat()].concat(valuesFor(p,'style'),valuesFor(p,'theme'),valuesFor(p,'structure'),valuesFor(p,'craft'),valuesFor(p,'material'),[labelRoute(p),p.vReason]).join(' ').toLowerCase();
-        if (!terms.every(function(term){return hay.indexOf(term)>=0;})) return false;}
+        if(query.on&&!window.text63.allows(p,query))return false;
         if ((!isNaN(min)||!isNaN(max)) && !(im.price>0)) return false; if (!isNaN(min) && !(im.price >= min)) return false;
         if (!isNaN(max) && !(im.price <= max)) return false;
         if(ignoreDim!=='quality' && window.galQuality.indexOf(routeOf(p))<0) return false;
@@ -7446,7 +7607,7 @@ window.motif55=(()=>{
     window.renderGallery=function(){
       var grid=q('#galleryGrid'),sentinel=q('#galSentinel');if(!grid)return;
       if(typeof window.readGalFilters==='function')window.readGalFilters();
-      window.motif55?.orderFor(window.galQ,document.getElementById('galSort'));
+      window.text63?.orderFor(window.galQ,document.getElementById('galSort'));
       grid.className='gal-grid grid'+(window.galPure?' pure':'');
       var pool=typeof window.galPool==='function'?window.galPool():[];
       var filterKey=JSON.stringify([window.galSite,window.galCat,window.galQ,window.galMin,window.galMax,window.galStar,window.galSort,window.galDim,window.galVal,window.galSelected,window.galQuality,window.__fxCountry,window.__wbGalleryNewOnly]);if(window.__fxGalleryFilterKey!==undefined&&window.__fxGalleryFilterKey!==filterKey)window._fxGalleryPage=1;window.__fxGalleryFilterKey=filterKey;
@@ -7470,7 +7631,7 @@ window.motif55=(()=>{
        jump.onsubmit=e=>{e.preventDefault();const n=field.valueAsNumber;if(!Number.isInteger(n)||n<1||n>pages)return;window._fxGalleryPage=n;window.renderGallery();document.querySelector('#fxGallery').scrollIntoView({block:'start'})};
        bar.append(jump);
       }
-      if(typeof window.syncGalleryCount==='function')window.syncGalleryCount();if(window.updateGalDlBtns)window.updateGalDlBtns();window.S3?.decorate(chunk);
+      if(typeof window.syncGalleryCount==='function')window.syncGalleryCount();if(window.updateGalDlBtns)window.updateGalDlBtns();window.S3?.decorate(chunk);window.text63?.decorate(chunk);
     };
   }
   function boot(){window.__fxLookupProduct=function(im){var all=window.ALL||[],url=im&&(im.url||im.u||im.href),name=im&&(im.alt||im.name||im.n),cache=window.__fxProductLookup;if(!cache||cache.source!==all){var byUrl=Object.create(null),byName=Object.create(null);all.forEach(function(p){if(p.url)byUrl[p.url]=p;if(p.name&&!byName[p.name])byName[p.name]=p});cache=window.__fxProductLookup={source:all,byUrl:byUrl,byName:byName}}return (url&&cache.byUrl[url])||(name&&cache.byName[name])||im||{}};window.openGal=openAporroDetail;installReliableNavigation();addControls();pruneGallerySource();wrapPools();installDetailPanel();wrapRender();repairGalleryCardClick();installFastPagedGallery();installGalleryPriceFilter();stopGalleryRotation();syncCategoryCount();if(window.renderStyleTabs)window.renderStyleTabs();if(window.renderGallery)window.renderGallery();window.step2ShowWorkbench();setTimeout(function(){syncCategoryCount();syncGalleryCount()},30)}
@@ -7510,7 +7671,7 @@ window.motif55=(()=>{
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',function(){setTimeout(refresh,300)});
   else setTimeout(refresh,300);
 })();
-</script><script src="data/wb-0735d534a7aeb8face3f.js"></script>
+</script><script src="data/wb-cc55ab1fdb100b8eb99a.js"></script>
 <script>(function(){
   'use strict';
   var h=window.WB_VERSION_HISTORY;if(!h)return;
@@ -7584,7 +7745,7 @@ window.motif55=(()=>{
   }
   function renderVersionSummary(){
     var sub=document.querySelector('.fx-subtitle');
-    if(sub)sub.textContent="Step 6.2 搜图与选款 · 商品快照 2026-12-09　｜　饰品 108,384 件（共采集 121,510 件，已排除非首饰及非单品 13,126 件）　｜　真图打标 51,010 件，占饰品 47.1%";
+    if(sub)sub.textContent="Step 6.3 商品文字搜索 · 商品快照 2026-12-09　｜　饰品 108,384 件（共采集 121,510 件，已排除非首饰及非单品 13,126 件）　｜　真图打标 51,010 件，占饰品 47.1%";
     ['versionBanner','versionHistory'].forEach(function(id){var old=document.getElementById(id);if(old)old.remove()});
     var grid=document.getElementById('brandGrid'),sites=document.getElementById('fxSites');if(!grid||!sites)return;
     var panel=document.getElementById('workbenchVersionLog');
@@ -7667,7 +7828,7 @@ window.motif55=(()=>{
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,1650)});else setTimeout(boot,1650);
 })();
-</script><script src="data/sites-58dbb364d4a363204616.js"></script><style>.r3{--r-blue:#173f72;--r-pale:#eaf3fe;--r-border:#d7e3f1;color:#183c63;font:13px/1.55 "Microsoft YaHei",system-ui,sans-serif;text-align:left}
+</script><script src="data/sites-ef082882eab574f00f8f.js"></script><style>.r3{--r-blue:#173f72;--r-pale:#eaf3fe;--r-border:#d7e3f1;color:#183c63;font:13px/1.55 "Microsoft YaHei",system-ui,sans-serif;text-align:left}
 .r3 *{box-sizing:border-box}
 .r3[hidden],.r3 [hidden],#cmpBar,#ptBody .wb-cmp{display:none!important}
 .r-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -9842,6 +10003,19 @@ return {init,mount,visible,allowed,order,tags,options:opts,bundle,csv,decorate,d
  .r3 .v5-stage:has(.wear55) .focus54-actions{grid-column:1/-1;grid-row:2}
  .r3 .v5-layout .v5-stage:has(.focus54-view) .wear-enable{grid-column:1/-1;grid-row:3}
 }
+</style>
+<style id="search63">
+#step2Filters .s2-picked .motif55{display:inline-flex;flex-wrap:wrap;gap:5px 12px;align-items:center;padding:3px 9px}
+#step2Filters .motif55 label{display:inline-flex;gap:5px;align-items:center;cursor:pointer;min-height:22px;color:#13564e;font-weight:600}
+#step2Filters .motif55 input{accent-color:#087a68;width:14px;height:14px;margin:0;cursor:pointer}
+#s1GalleryCount .summary63{display:inline-block;font-weight:600;color:#17549c;margin-left:12px}
+#galleryGrid .r-meta .reason63,#ptBody .reason63{display:block;font-size:11.5px;line-height:19px;font-weight:500;color:#11559b;background:#edf5ff;border-radius:4px;padding:1px 6px;max-width:100%;min-width:0;width:fit-content;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;order:5}
+#galleryGrid .r-meta .weak63,#ptBody .weak63{color:#895211;background:#fff3db}
+#ptBody .reason63{max-width:190px;margin:4px 0}
+#galleryGrid.pure .r-meta .reason63{display:none}
+@media(max-width:620px){#s1GalleryCount .summary63{display:block;margin:3px 0 0}#step2Filters .motif55 label{min-height:28px}}
+#galleryGrid .r-meta .raw63,#ptBody .raw63{color:#006555;background:#e8f6f2}
+
 </style>
 <style id="ux62">
 body:has(#galMask.show) .r-tray {visibility:hidden;pointer-events:none}
