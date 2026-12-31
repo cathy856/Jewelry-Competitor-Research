@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-31T01:10:16.992812+00:00",
-  "release": "2026-12-31-piercing",
+  "generatedAt": "2026-12-31T04:05:12.064001+00:00",
+  "release": "2026-12-31-closures",
   "source": "全球珠宝竞品调研工作台_Step4.html",
-  "sourceBytes": 274809340,
-  "sourceSha256": "3c48cb19235c2c335b9b8eafc5d351fe8d061dd5a69aa8f72929ffba74644f5f",
+  "sourceBytes": 274810470,
+  "sourceSha256": "438f9dc5c87842255a003e8553c90ce78b9fbe510c7d3ae32ff4163af5d689cc",
   "sites": 252,
   "products": 108384,
   "verified": 51010,
@@ -116,9 +116,9 @@
       "sha256": "e57bcb05a0fe1eca09eabac6194c0546ee2d92cf165c382023109b122ece7b3c"
     },
     {
-      "path": "data/step4-e976f5800e527421d6a6.js",
-      "bytes": 3314014,
-      "sha256": "e976f5800e527421d6a69cf473ae4ebd36d46c170a4a071afe9246dfa02acfd1"
+      "path": "data/step4-5d25e499dabc12d0822f.js",
+      "bytes": 3314268,
+      "sha256": "5d25e499dabc12d0822fbd79b35a0b4d14fbe04d09106081e953bb203c7493e1"
     },
     {
       "path": "data/step4-8a6a78c93a938c7f8f32.js",
@@ -126,9 +126,9 @@
       "sha256": "8a6a78c93a938c7f8f32fc114e3accaee81fb4d3d48f241a089df5f705843242"
     },
     {
-      "path": "data/step4-d8f7780389356cc28946.js",
-      "bytes": 3313342,
-      "sha256": "d8f7780389356cc28946afc8bf93ba6d168aa261027637277166b32b8b00741a"
+      "path": "data/step4-3bf91af25bd55a03e203.js",
+      "bytes": 3314127,
+      "sha256": "3bf91af25bd55a03e203ee3e93673747d278dbf2bf8c72f3b070a5bda4e10811"
     },
     {
       "path": "data/step4-825323bb68527e51e886.js",
@@ -276,9 +276,9 @@
       "sha256": "b503ee56380e6ec8516604130bf3bddb53e384556aafbcee81b6354b2e6516bb"
     },
     {
-      "path": "data/step4-ba41bc72d3c619b0039a.js",
-      "bytes": 3723825,
-      "sha256": "ba41bc72d3c619b0039a9d0dc2300c5c391ddfe31bbae5c534197b1d469823d9"
+      "path": "data/step4-19e91b30073eb52151e1.js",
+      "bytes": 3723916,
+      "sha256": "19e91b30073eb52151e1b1d22c8b355b8acbd675b0ac23a0a051a533b76adaa3"
     },
     {
       "path": "data/step4-9cbdbfa79d5ca4953270.js",
@@ -421,9 +421,9 @@
       "sha256": "db1a0015aecfed571f8e0bf45a7d1ebd5ed50fc9cda88b7e81edb42b8f2d0a1d"
     },
     {
-      "path": "data/step4-efa6b081d0ec94b0b9e8.js",
-      "bytes": 7478114,
-      "sha256": "efa6b081d0ec94b0b9e884cbcabfa70afe13ba41a3adb526d1cd974c51d644e2"
+      "path": "data/step4-234d327c14b2b261a440.js",
+      "bytes": 7478405,
+      "sha256": "234d327c14b2b261a44024a7bb969bb3d6b6f4cf679e55024d59d374e18d8b23"
     },
     {
       "path": "data/step4-dbd49568148f1a7b1864.js",
@@ -433,7 +433,7 @@
     {
       "path": "index.html",
       "bytes": 840053,
-      "sha256": "547c4baeef00ae606beedb8801c2a0a64b1aced37d1bbbbac9cdee840cf18619"
+      "sha256": "b7fc23b200760d801d5a8304ce263ea907f57c1ff88feb75c21a248a06d7fe7f"
     }
   ],
   "compatibilityAssets": [
@@ -460,12 +460,16 @@
     "data/step4-a7a5c5d94d88c184fa84.js",
     "data/step4-b8714cae35f13763adaa.js",
     "data/step4-b9314c77978f967bc960.js",
+    "data/step4-ba41bc72d3c619b0039a.js",
     "data/step4-c58ddae17225e0372541.js",
     "data/step4-cbcc89461650ab83be50.js",
     "data/step4-cd0e264ce0d8d4e22b14.js",
+    "data/step4-d8f7780389356cc28946.js",
     "data/step4-da24738cfc5f315f9325.js",
     "data/step4-e13cf677899872a241b4.js",
     "data/step4-e4914e1c6457cc3d1738.js",
+    "data/step4-e976f5800e527421d6a6.js",
+    "data/step4-efa6b081d0ec94b0b9e8.js",
     "data/step4-f0847a6186a3f5db9da1.js",
     "data/step4-f637cd16063df75159f6.js",
     "media/product-cache/23904e4a29909dd676c41487d457fd0c794ed075b5f53e45dc5981cf2ed5c358.jpg",
