@@ -46,7 +46,7 @@
 
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>全球珠宝竞品调研工作台 · Step 5.5.1 商品研究与趋势分析</title>
+<title>全球珠宝竞品调研工作台 · Step 6.2 搜图与选款</title>
 <style>
   :root {
     --bg: #f8fafc;
@@ -1407,12 +1407,24 @@ const stepOne = (() => {
   };
   const useful = value => typeof value === 'string' && value.trim() &&
     !/^(?:未知|未标注|未提供|暂无|其他|无|unknown|none|n\/a|not specified|源文未提供)[。.]?$/i.test(value.trim());
-  const sourceMonth = im => {
-    const date = String(im.date || im.vp?.date || '');
-    return /^\d{4}-(0[1-9]|1[0-2])(?=-|$)/.test(date) ? date.slice(0,7) : '';
-  };
+  const dateWindow61 = (() => {
+    const first='2026-11-10',last='2026-12-09',cache=new Map();
+    const day=im=>{
+      const d=String(im.vp?.date??im.date??'').slice(0,10);
+      if(!cache.has(d)){
+        const valid=/^\d{4}-\d\d-\d\d$/.test(d)&&d<=last&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
+        cache.set(d,valid?d:'');
+      }
+      return cache.get(d);
+    };
+    const recent=im=>day(im)>=first;
+    const month=im=>day(im).slice(0,7);
+    const help='近 30 天按源站上架日统计，含 '+first+' 至 '+last+'。日期待核包括日期缺失、无效或晚于快照的商品。';
+    return {first,last,recent,month,help};
+  })();
+  const sourceMonth = dateWindow61.month;
   function galleryMatches(im) {
-    return (!window.step2Matches || window.step2Matches(im.vp||im)) && (!brands.size || brands.has(im.domain)) && (window.step2CountingMonth?.() || !month || (sourceMonth(im)||'unknown')===month);
+    return (!window.step2Matches || window.step2Matches(im.vp||im)) && (!brands.size || brands.has(im.domain)) && (window.step2CountingMonth?.() || !month || (month==='recent30'?dateWindow61.recent(im):(sourceMonth(im)||'unknown')===month));
   }
   function refresh() {
     clearTimeout(refreshTimer);
@@ -1482,9 +1494,11 @@ const stepOne = (() => {
     if (!box) return;
     const prev = box.value;
     const dates = new Set((window.FULL_GALLERY || []).map(sourceMonth));
-    box.replaceChildren(new Option('全部月份',''));
+    box.title=dateWindow61.help;
+    box.setAttribute('aria-label','源站上架日期');
+    box.replaceChildren(new Option('全部日期',''),new Option('近 30 天','recent30'),new Option('日期待核','unknown'));
     for (const month of [...dates].filter(Boolean).sort().reverse()) box.add(new Option(month,month));
-    if (dates.has('')) box.add(new Option('上架日期缺失','unknown'));
+    // Keep one explicit unknown bucket even when its current count is zero.
     if (Array.from(box.options).some(o=>o.value===prev)) box.value = prev;
   }
   function syncResults(items,chunk,page) {
@@ -1519,7 +1533,7 @@ const stepOne = (() => {
   function mount() {
     if(byId('s1Month'))return;
     const caption=installPicker(byId('galSite'));
-    const label=element('label','源站上架月份 ','s1-month'),box=element('select');box.id='s1Month';label.append(box);
+    const label=element('label','源站上架日期 ','s1-month'),box=element('select');box.id='s1Month';label.append(box);
     document.querySelector('.s1-brands-picked').after(label);
     const note=element('p','','s1-note');note.id='s1GalleryCount';byId('galleryGrid').before(note);
     setMonths();box.onchange=()=>{month=box.value;refresh();};
@@ -1684,7 +1698,7 @@ const stepOne = (() => {
     };
     
   }
-  return {galleryMatches,syncResults,mount,galleryDetail,bindProductDetails,setView,shareViews};
+  return {dateWindow61,galleryMatches,syncResults,mount,galleryDetail,bindProductDetails,setView,shareViews};
 })();
 
 
@@ -1780,6 +1794,8 @@ html[data-step2-loading] body > :not(#step2Startup){opacity:0!important;pointer-
 #step2Filters .s2-menu label:hover{background:#eff6fa}
 #step2Filters .s2-menu label small{margin-left:auto;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
 #step2Filters .s2-menu label:first-child{border-bottom:1px solid var(--line);border-radius:0}
+#step2Filters .s2-picked [data-fresh61]{max-width:100%;white-space:normal;line-height:1.45;text-align:left}
+#step2Filters .s2-picked [data-fresh61=added]{background:#e6f5ee;color:#07634f}
 #step2Filters .s2-picked:not(:empty){margin-top:3px;padding:2px 0;gap:4px}
 #step2Filters .s2-picked button{background:#e9f2f7;border-color:transparent;min-height:23px;font-size:12px}
 #step2Filters .s2-actions{align-self:center;margin-left:auto}
@@ -1820,7 +1836,7 @@ html.s1-table #step2Filters #galPureBtn,html:not(.s1-table) #step2Filters .s1-ex
 .d4{width:min(1050px,92vw);max-height:80vh;border:none;border-radius:15px;padding:0 22px 20px;color:#173956;font:14px/1.6 "Microsoft Yahei",sans-serif}
 .d4::backdrop{background:#08244077}.d4 header{position:sticky;top:0;background:white;padding:16px 0;justify-content:space-between;font-size:17px;border-bottom:1px solid #dbe6f4}
 .d4 table{width:100%;border-collapse:collapse;font-size:13px}.d4 td,.d4 th{padding:8px;text-align:left;border-bottom:1px solid #e4ecf5}.d4 th{background:#f1f6fc;white-space:nowrap}.d4 a{color:#1463af}.d4 label{display:inline-block;margin-right:8px}.d4 td:last-child{min-width:90px}.d4 hr{border:0;border-bottom:1px solid #deebfa;margin:15px 0}
-</style><body><div id="step2Startup" role="status"><strong>全球珠宝竞品调研工作台</strong><span>Step 5.5.1 · 正在载入 108,384 件饰品与研究工具，请稍候…</span></div>
+</style><body><div id="step2Startup" role="status"><strong>全球珠宝竞品调研工作台</strong><span>Step 6.2 搜图与选款 · 正在载入 108,384 件饰品与研究工具，请稍候…</span></div>
 <script>
 window.step2ShowWorkbench = function () {
   if (!window.__fxFastPagedGallery || !document.querySelector('#step2Filters') ||
@@ -2229,9 +2245,9 @@ window.step2ShowWorkbench = function () {
 <!-- 照片墙 灯箱预览 -->
 <div class="modal-mask" id="galMask" onclick="if(event.target===this) closeGal()">
   <button class="gal-close" onclick="closeGal()" title="关闭 (Esc)">×</button>
+  <div class="gal-light" id="galLight">
   <button class="gal-nav prev" onclick="galStepManual(-1)" title="上一张 (←)">‹</button>
   <button class="gal-nav next" onclick="galStepManual(1)" title="下一张 (→)">›</button>
-  <div class="gal-light" id="galLight">
     <img id="galImg" alt="" decoding="async" referrerpolicy="no-referrer" onerror="window.imgFallback&&imgFallback(this)">
     <div class="gal-info" id="galInfo">
       <div class="gi-source" id="galSiteTxt"></div>
@@ -2574,7 +2590,13 @@ function ls(){ return (window.WB && window.WB.get(S, null)) || {}; }
 function save(o){ if(window.WB) window.WB.set(S, o); else { try{ localStorage.setItem(S, JSON.stringify(o)); }catch(e){} } }
 window.isStar = function(url){ return !!ls()[url]; };
 window.toggleStar = function(url){
-  var o = ls(); o[url] = o[url] ? null : {s:1, n:''}; save(o); return !!o[url];
+  var o = ls(); o[url] = o[url] ? null : {s:1, n:''}; save(o);
+  if (document.getElementById('galStar')?.checked) {
+    queueMicrotask(function(){
+      if (document.getElementById('galStar')?.checked) window.renderGallery();
+    });
+  }
+  return !!o[url];
 };
 window.starCount = function(){ return Object.keys(ls()).filter(function(k){return !!ls()[k];}).length; };
 
@@ -2942,7 +2964,11 @@ function exportMatches(){
     }).catch(function(){ toast('⚠️ 下载失败（跨域被拦）','warn'); });
   };
   function updateGalDlBtns(){
-    var n=(window._curRows||[]).filter(p=>p.img).length;const pb=document.getElementById('downloadPage1218');if(pb){const size=(window.__fxGalleryPageItems||[]).length;pb.disabled=!size;pb.textContent='下载当页 ('+size+' 张)'}             // 当前筛选全量图片数（替代已渲染 galList，与下载全套行为一致）
+    var n=(window._curRows||[]).filter(p=>p.img).length;
+    const latest=document.getElementById('latest4'), csv=document.getElementById('exportCsvBtn');
+    if(latest)latest.disabled=!n;
+    if(csv)csv.disabled=!window._curRows?.length;
+    const pb=document.getElementById('downloadPage1218');if(pb){const size=(window.__fxGalleryPageItems||[]).length;pb.disabled=!size;pb.textContent='下载当页 ('+size+' 张)'}             // 当前筛选全量图片数（替代已渲染 galList，与下载全套行为一致）
     var st=galPool().filter(function(im){ return window.isStar(im.url); }).length;
     var b1=document.getElementById('galDlBtn'); if(b1){b1.textContent='下载全部筛选结果 ('+(n>1000?'最新 1,000 / 共 '+n.toLocaleString('en-US'):n.toLocaleString('en-US'))+' 张)';b1.disabled=!n;}
     var b2=document.getElementById('galStarDlBtn'); if(b2){b2.textContent='星标图片 ZIP ('+Math.min(1000,st)+')';b2.disabled=!st;}
@@ -7319,7 +7345,7 @@ window.motif55=(()=>{
   }
   function installGalleryDetails(){
     var base=window.renderGal;if(!base||base._fxDetails)return;
-    function detailedGal(){base.apply(this,arguments);var im=(window.galRot||[])[window.galCur];if(!im)return;var full=productForImage(im),meta=q('#galMeta'),desc=q('#galDesc'),info=q('#galInfo');if(meta){qa('.fx-country-badge',meta).forEach(function(x){x.remove()});meta.insertAdjacentHTML('beforeend','<span class="gi-badge fx-country-badge">国家：'+siteCountry(full.domain||im.domain)+'</span>')}if(!desc)return;qa('.v0914-evidence,.v0914-note.conflict',desc).forEach(function(x){x.remove()});if(info)qa('.gi-row,.fx-translation,#fxDetailExtra',info).forEach(function(x){x.remove()});var visual=q('.v0914-note:not(.conflict)',desc),detail=q('.gi-desc',desc),oldRow=q('.fx-classification-row',desc);if(oldRow)oldRow.remove();var intent=document.createElement('div');intent.className='fx-design-intent';intent.innerHTML='<b>设计理念</b><div>'+esc(designIntent(full))+'</div>';var row=document.createElement('div');row.className='fx-classification-row';if(visual)row.appendChild(visual);row.appendChild(intent);desc.insertBefore(row,desc.firstChild);if(!detail){detail=document.createElement('div');detail.className='gi-desc';desc.appendChild(detail)}var title=q('#galTitle'),rawName=full.name||im.alt||'（未命名商品）',rawDesc=full.desc||'源站未提供该商品的文字详情介绍。',nameCN=full.name_cn||chineseGloss(rawName),descCN=full.desc_cn||chineseGloss(rawDesc),button=q('#fxTranslateToggle');if(button)button.remove();button=document.createElement('button');button.type='button';button.id='fxTranslateToggle';button.className='fx-translate-toggle';function paintTranslation(){var on=!!window.__fxTranslateOn;if(title)title.textContent=on?nameCN:rawName;detail.textContent=on?descCN:rawDesc;button.textContent=on?'中文翻译：开':'中文翻译：关';button.classList.toggle('active',on)}button.onclick=function(){window.__fxTranslateOn=!window.__fxTranslateOn;paintTranslation()};if(meta)meta.insertAdjacentElement('afterend',button);else desc.insertAdjacentElement('beforebegin',button);paintTranslation()}
+    function detailedGal(){base.apply(this,arguments);var im=(window.galRot||[])[window.galCur];if(!im)return;var full=productForImage(im),meta=q('#galMeta'),desc=q('#galDesc'),info=q('#galInfo');if(meta){qa('.fx-country-badge',meta).forEach(function(x){x.remove()});meta.insertAdjacentHTML('beforeend','<span class="gi-badge fx-country-badge">国家：'+siteCountry(full.domain||im.domain)+'</span>')}if(!desc)return;qa('.v0914-evidence,.v0914-note.conflict',desc).forEach(function(x){x.remove()});if(info)qa('.gi-row,.fx-translation,#fxDetailExtra',info).forEach(function(x){x.remove()});var visual=q('.v0914-note:not(.conflict)',desc),detail=q('.gi-desc',desc),oldRow=q('.fx-classification-row',desc);if(oldRow)oldRow.remove();var intent=document.createElement('div');intent.className='fx-design-intent';intent.innerHTML='<b>设计理念</b><div>'+esc(designIntent(full))+'</div>';var row=document.createElement('div');row.className='fx-classification-row';if(visual)row.appendChild(visual);row.appendChild(intent);desc.insertBefore(row,desc.firstChild);if(!detail){detail=document.createElement('div');detail.className='gi-desc';desc.appendChild(detail)}var title=q('#galTitle'),rawName=full.name||im.alt||'（未命名商品）',rawDesc=full.desc||'源站未提供该商品的文字详情介绍。',nameCN=full.name_cn||chineseGloss(rawName),descCN=full.desc_cn||chineseGloss(rawDesc),button=q('#fxTranslateToggle');if(button)button.remove();button=document.createElement('button');button.type='button';button.id='fxTranslateToggle';button.className='fx-translate-toggle';function paintTranslation(){var on=!!window.__fxTranslateOn;if(title)title.textContent=[full.name_zh||full.name_cn,rawName].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' / ');detail.textContent=on?descCN:rawDesc;button.textContent=on?'中文翻译：开':'中文翻译：关';button.classList.toggle('active',on)}button.onclick=function(){window.__fxTranslateOn=!window.__fxTranslateOn;paintTranslation()};if(meta)meta.insertAdjacentElement('afterend',button);else desc.insertAdjacentElement('beforebegin',button);paintTranslation()}
     detailedGal._fxDetails=true;window.renderGal=detailedGal;
   }
   function keepTenRows(){if(window.state)window.state.per=10;var reset=q('#btnReset');if(reset&&!reset.dataset.fxPer10){reset.dataset.fxPer10='1';reset.addEventListener('click',function(){setTimeout(function(){if(window.state){window.state.per=10;if(window.applyFilter)window.applyFilter()}},0)})}}
@@ -7484,7 +7510,7 @@ window.motif55=(()=>{
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',function(){setTimeout(refresh,300)});
   else setTimeout(refresh,300);
 })();
-</script><script src="data/wb-7d61136832369f37dfd5.js"></script>
+</script><script src="data/wb-0735d534a7aeb8face3f.js"></script>
 <script>(function(){
   'use strict';
   var h=window.WB_VERSION_HISTORY;if(!h)return;
@@ -7498,7 +7524,7 @@ window.motif55=(()=>{
     var url=typeof product==='string'?product:product&&(product.url||product.u||product.href);
     return !!(url&&newProductURLs[url]);
   };
-  function productNewBadge(gallery){return '<span class="wb-product-new'+(gallery?' wb-product-new-gallery':'')+'" title="较 Step 1 本地版新增的商品">NEW</span>'}
+  function productNewBadge(gallery){return '<span class="wb-product-new'+(gallery?' wb-product-new-gallery':'')+'" title="较 Step 1 新收录，不代表官网上新">新收录</span>'}
   function decorateProductRows(rows){
     document.querySelectorAll('#ptBody tr').forEach(function(tr,i){
       var p=(rows||[])[i],cell=tr.querySelector('td.nm');if(!p||!cell)return;
@@ -7524,8 +7550,8 @@ window.motif55=(()=>{
     }
     function button(id,anchor,selected,onClick){
       if(!anchor||document.getElementById(id))return;
-      var b=document.createElement('button');b.type='button';b.id=id;b.className='btn wb-new-filter';b.textContent='只看新增';
-      b.title='仅显示较 Step 1 本地版新增的商品，可与星标及其他筛选叠加';
+      var b=document.createElement('button');b.type='button';b.id=id;b.className='btn wb-new-filter';b.textContent='新收录';
+      b.title='较 Step 1 新收录，不代表官网上新。可与上架日期、收藏和其他筛选同时使用。';
       b.setAttribute('aria-pressed',selected?'true':'false');b.classList.toggle('active',!!selected);b.onclick=onClick;
       anchor.insertAdjacentElement('afterend',b);
     }
@@ -7558,7 +7584,7 @@ window.motif55=(()=>{
   }
   function renderVersionSummary(){
     var sub=document.querySelector('.fx-subtitle');
-    if(sub)sub.textContent="Step 5.5.1 商品研究与趋势分析 · 商品快照 2026-12-09　｜　饰品 108,384 件（共采集 121,510 件，已排除非首饰及非单品 13,126 件）　｜　真图打标 51,010 件，占饰品 47.1%";
+    if(sub)sub.textContent="Step 6.2 搜图与选款 · 商品快照 2026-12-09　｜　饰品 108,384 件（共采集 121,510 件，已排除非首饰及非单品 13,126 件）　｜　真图打标 51,010 件，占饰品 47.1%";
     ['versionBanner','versionHistory'].forEach(function(id){var old=document.getElementById(id);if(old)old.remove()});
     var grid=document.getElementById('brandGrid'),sites=document.getElementById('fxSites');if(!grid||!sites)return;
     var panel=document.getElementById('workbenchVersionLog');
@@ -7641,7 +7667,7 @@ window.motif55=(()=>{
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,1650)});else setTimeout(boot,1650);
 })();
-</script><script src="data/sites-4b3f9bffa08271a772d4.js"></script><style>.r3{--r-blue:#173f72;--r-pale:#eaf3fe;--r-border:#d7e3f1;color:#183c63;font:13px/1.55 "Microsoft YaHei",system-ui,sans-serif;text-align:left}
+</script><script src="data/sites-58dbb364d4a363204616.js"></script><style>.r3{--r-blue:#173f72;--r-pale:#eaf3fe;--r-border:#d7e3f1;color:#183c63;font:13px/1.55 "Microsoft YaHei",system-ui,sans-serif;text-align:left}
 .r3 *{box-sizing:border-box}
 .r3[hidden],.r3 [hidden],#cmpBar,#ptBody .wb-cmp{display:none!important}
 .r-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -9206,7 +9232,7 @@ function product5(p,why,extra){
  if(extra)card.append(link(extra,'查看匹配的官网副图 ↗'));
  return card
 }
-function search5(initial){
+function search5(initial,startIntent=0){
  const st={seq:0,source:initial,mode:0,brand:'全部品牌',category:'全部品类',cross:false,n:12};
  let root,main,status,picker,stage,controls,results,historyUI;
  function status5(t,bad=false){status.textContent=t;status.classList.toggle('v5-error',bad)}
@@ -9218,7 +9244,12 @@ function search5(initial){
   const id=++st.seq;dlg.scrollTop=0;
   const valid=()=>id===st.seq&&root.isConnected&&dlg.open;
   
-  st.record=null;st.matches=null;st.mode=0;st.n=12;if(file||!st.picture||st.sub===undefined){st.category='全部品类';st.brand='全部品牌';st.cross=false;st.sub='全部细分';st.keyword=st.draft=''}
+  // Step 6.1: intent is a view of existing tiers, never a scoring input.
+  const reuse=!file&&st.picture&&!replay;
+  const target=replay?.filters?.intent??(reuse?st.mode:startIntent);
+  st.mode=[1,2,3].includes(target)?target:0;
+  startIntent=0;st.pickFor=0;
+  st.record=null;st.matches=null;st.n=12;if(file||!st.picture||st.sub===undefined){st.category='全部品类';st.brand='全部品牌';st.cross=false;st.sub='全部细分';st.keyword=st.draft=''}
   controls.replaceChildren();results.replaceChildren();
   if(file){st.source=null;st.picture=null;st.crop=crop||null;st.reference=replay||null;stage.replaceChildren()}
   status5('正在本机读取图片…');
@@ -9296,7 +9327,7 @@ function search5(initial){
   },35)
  }
  function filtersOfImage(){
-  const {brand,category,sub,keyword,cross}=st;return {brand,category,sub,keyword,cross,wearMode:st.wearMode||'auto'}
+  const {brand,category,sub,keyword,cross}=st;return {brand,category,sub,keyword,cross,intent:activeIntent(),wearMode:st.wearMode||'auto'}
  }
  function preview(){
   stage.replaceChildren();delete stage.dataset.subjectBox;delete stage.dataset.focusClass;delete stage.dataset.softMask;
@@ -9393,12 +9424,110 @@ function search5(initial){
 
 
  }
+// Step 6.1 — only read the groups and explanations returned by visual5.
+ const intentLabels=['全部','找同款','找同结构','找同元素','外观相近','文字补充'];
+ function activeIntent(){
+  return st.pickFor||([1,2,3].includes(st.mode)?st.mode:0)
+ }
+ function navTop(){
+  const nav=controls?.querySelector('.v5-tabs');if(!nav)return;
+  const offset=dlg.querySelector('.r-head')?.getBoundingClientRect().bottom||dlg.getBoundingClientRect().top;
+  if(nav.getBoundingClientRect().top<offset)dlg.scrollTop+=nav.getBoundingClientRect().top-offset-10
+ }
+ function switchView(mode,pick=0){
+  st.mode=mode;st.pickFor=pick;st.n=12;show();
+  if(st.record)historyUI.refresh('filters',{id:st.record,filters:filtersOfImage()});
+  controls.querySelector('.v5-tabs .sel')?.focus({preventScroll:true});navTop()
+ }
+ function intentNav(groups,count3){
+  const nav=row();nav.classList.add('v5-tabs','intent61-nav');nav.setAttribute('role','group');nav.setAttribute('aria-label','搜图目标');
+  const titles=['按原有分组浏览全部结果','同图或疑似同款，需要核对规格','相同细分品类，风格或外观接近','设计元素相同、品类或结构不同','视觉相近的参考款','由关键词或细分命中，图片相似度较低'];
+  for(let i=0;i<=groups.length;i++){
+   const count=i?groups[i-1].length:0,selected=i===st.mode;
+   const b=B(intentLabels[i],()=>switchView(i),selected?'sel':'',titles[i]);
+   if(i)b.append(E('span','intent61-count',i===4&&count3>120?'120+':num(count)));
+   if(i>3&&!count)b.hidden=true;
+   b.setAttribute('aria-pressed',String(selected));b.dataset.intent=String(i);
+   b.setAttribute('aria-label',intentLabels[i]+(i?'，'+num(i===4?count3:count)+' 件':''));
+   nav.append(b)
+  }
+  return nav
+ }
+ function explainGroup(i){
+  return ['相同图片可能用于不同款式。请对照官网货号、尺寸、材质和销售范围。','按相同细分及相近风格、外观或元素分组。请另行核对扣型、尺寸和开合方式。','共用设计元素，品类或细分结构不同。可展开卡片提示查看共同元素。'][i]
+ }
+ function pickNotice(){
+  const tip=row(E('span','','挑一件最接近的商品作为新参照。返回后可继续查看原图和筛选。'),B('取消选参照',()=>switchView(st.pickFor),'intent61-cancel'));
+  tip.classList.add('intent61-pick');return tip
+ }
+ function explainCard(card,t,i,why){
+  const ref=st.matches.anchor,p=t.p;
+  const tag=card.querySelector('.v5-why');
+  const panel=E('details','intent61-proof'),summary=E('summary','v5-why'),body=E('div','intent61-body');
+  summary.append(E('span','',why));
+  summary.setAttribute('aria-label','匹配依据，'+why);
+  summary.title='展开匹配依据 · '+why;
+  const line=(label,value)=>{if(!value)return;const par=E('div');par.append(E('strong','',label),document.createTextNode(value));body.append(par)};
+  line('匹配依据',why);
+  const types=x=>[x.cat,...visual5.kinds(x)].filter(Boolean).join(' / ');
+  if(i===1||i===2){
+   if(ref)line('参照款',types(ref));
+   line('当前款',types(p))
+  }
+  line('请留意',[
+   '相同或相似图片仅作线索，请在官网核对货号与变体。',
+   '同类结构仍可能有尺寸、开合方式或售卖范围差异。',
+   '共同元素可用于设计参考，不代表同款。',
+   '外观相近，尚无充分依据判断同款或相同结构。',
+   '来自关键词或细分匹配，图片相似度较低。'
+  ][i]);
+  panel.append(summary,body);tag.replaceWith(panel);
+  if(st.pickFor&&i===3){
+   const action=st.pickFor;
+   const choose=B(action===2?'以此找结构':'以此找元素',()=>search5(p,action),'intent61-use','以该商品为参照，另开一次工作台搜图');
+   const tags=action===2?visual5.kinds(p):(p.s2?.element||[]).filter(v=>v&&!['待识别','其他','未标注','未知','待核','无'].includes(v));
+   const hint=E('span','intent61-facts',(action===2?'细分':'元素')+' · '+(tags.slice(0,3).join(' / ')||'暂无明确标签'));
+   if(!tags.length)hint.classList.add('intent61-missing');
+   card.append(hint,choose)
+  }
+ }
+ function emptyIntent(groups,clearFilters){
+  const box=E('div','v5-empty intent61-empty'),actions=row();
+  box.setAttribute('role','status');
+  const i=st.mode;
+  const drawn=st.matches.tiers;
+  const excluded=i>0&&i<=3&&drawn[i-1].length>0;
+  const filtering=st.category!=='全部品类'||st.brand!=='全部品牌'||st.sub!=='全部细分'||st.cross||st.keyword;
+  const noun=['候选商品',st.source?'疑似同款':'可靠同图线索','同结构近风格款','同元素不同结构款'][i]||'候选商品';
+  let title='暂未找到'+noun,tip='可以减少关键词、调整选区或换一张参考图。';
+  if(excluded){
+   title='当前筛选下没有'+noun;
+   tip='该组有 '+num(drawn[i-1].length)+' 件候选被筛掉。可放宽品类、品牌或关键词等条件。'
+  }else if(i===1){
+   tip=st.source?'暂时没有足够的同图或近似款依据，可切换到同结构或外观参考。':'请点选或框选一件首饰，或换用清晰的商品图。外观相近的商品仅供参考。'
+  }else if(i===2||i===3){
+   const what=i===2?'结构':'设计元素';
+   tip=st.matches.anchor?'参照款与候选的'+what+'信息不足，或没有符合分组条件的商品。':'参考图未关联到可靠的库内商品，无法确认'+what+'。';
+   if(groups[3].length){
+    tip+='可选一件外观相近的商品，使用它的标签重新查找。';
+    actions.append(B('从外观候选中选参照',()=>switchView(4,i),'primary intent61-pick-start'))
+   }
+  }
+  if(filtering)actions.append(B('清除筛选',clearFilters,'intent61-clear'));
+  if(!actions.childElementCount&&groups[3].length)actions.append(B('查看外观相近',()=>switchView(4),'primary'));
+  if(i&&groups.some(g=>g.length))actions.append(B('查看全部分组',()=>switchView(0)));
+  if(!st.source&&!groups[3].length&&st.picture&&Math.min(st.picture.width,st.picture.height)>=60)actions.append(B('重新框选',()=>{
+   const canvas=stage.querySelector('.v5-crop canvas');canvas?.focus({preventScroll:true});dlg.scrollTop=0
+  }));
+  if(!actions.childElementCount)actions.append(B('更换参考图',()=>picker.click(),'primary'));
+  box.append(E('strong','',title),E('p','',tip),actions);return box
+ }
  function show(){
   status5(st.note,st.bad);controls.replaceChildren();
   const names=[st.source?'疑似同款':'同图线索','同结构近风格','同元素不同结构','外观相近'];
   const {tiers}=st.matches,dir=visual5.options(),subTypes=dir.subs.get(st.category)||[];
   const reset=()=>{
-    st.n=12;st.mode=0;show();
+    st.n=12;st.mode=activeIntent();st.pickFor=0;show();
     if(st.record)historyUI.refresh('filters',{id:st.record,filters:filtersOfImage()})
   };
   const cat=select(['全部品类',...dir.cats],st.category);
@@ -9423,9 +9552,10 @@ function search5(initial){
   const commit=()=>{st.keyword=st.draft=key.value.trim();reset();controls.querySelector('.vs-key')?.focus({preventScroll:true})};
   key.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();commit()}};
   key.oninput=event=>{st.draft=key.value;if(!key.value&&st.keyword&&!event?.isComposing)commit()};
-  const field=row(key,B('按关键词搜',commit,'vs-apply'),B('重置筛选',()=>{
+  const clearFilters=()=>{
    st.category='全部品类';st.sub='全部细分';st.brand='全部品牌';st.draft=st.keyword='';st.cross=false;reset()
-  }));
+  };
+  const field=row(key,B('按关键词搜',commit,'vs-apply'),B('重置筛选',clearFilters));
   field.classList.add('vs-field');
   const motif=window.motif55.plan(st.keyword),tokens=visual5.tokens(motif.concepts.length?motif.rest.join(' '):st.keyword);
   const guided=!!(motif.concepts.length||tokens.length)||st.sub!=='全部细分';
@@ -9455,32 +9585,33 @@ function search5(initial){
   else if(guided)cues.append(E('span','','关键词与细分匹配商品名和标签'));
 
 
-  const nav=row(...['全部',...names].map((label,i)=>{
-   const b=B(label+(i?' '+num(groups[i-1].length):''),()=>{st.mode=i;st.n=12;show()},i===st.mode?'sel':'');b.setAttribute('aria-pressed',String(i===st.mode));if(i>0&&!groups[i-1].length)b.hidden=true;return b
-  }));
-  nav.classList.add('v5-tabs');controls.append(opts,field,cues,nav);results.replaceChildren();
+  const nav=intentNav(groups,count3);
+  controls.append(nav,opts,field,cues);results.replaceChildren();
+  if(st.pickFor)results.append(pickNotice());
   groups.forEach((items,i)=>{
    if((st.mode&&st.mode!==i+1)||!items.length)return;
    const section=E('section','v5-group'),grid=E('div','v5-grid');
    section.dataset.tier=i;
    const limit=st.mode?st.n:4;
    section.append(row(E('h3','',names[i]),small(i===4?'仅名称或标签匹配，图片相似度较低':i===3&&count3>120?'前 120 件 · 共 '+num(count3)+' 件':num(items.length)+' 件')));
+   if(st.mode&&i<3)section.append(E('p','intent61-note',explainGroup(i)));
    for(const t of items.slice(0,limit)){
     const why=st.sub!=='全部细分'&&!t.why.includes(st.sub)?st.sub+' · '+t.why:t.why;
     const card=product5(t.p,why,t.extra);
     if(t.pictureTie)card.dataset.sharedPhoto=t.pictureTie;
     if(t.sceneTie)card.dataset.similarScene=t.sceneTie;
     if(t.localMatch)card.dataset.localMatch='true';
+    explainCard(card,t,i,why);
     grid.append(card)
    }
    section.append(grid);
-   if(items.length>limit)section.append(B(st.mode?'显示更多':'查看全部'+names[i],()=>{st.n=st.mode?st.n+12:12;st.mode=i+1;show();if(limit===4)dlg.scrollTop=0},'v5-more'));
+   if(items.length>limit)section.append(B(st.mode?'显示更多':'查看全部'+names[i],()=>{if(limit===4){switchView(i+1);navTop()}else{st.n+=12;show();const cards=results.querySelectorAll('.v5-card');cards[limit]?.querySelector('.v5-name')?.focus({preventScroll:true})}},'v5-more'));
    results.append(section)
   });
-  if(!results.firstChild)results.append(E('p','v5-empty','没有符合条件的候选。可切换分组、减少关键词或重置筛选。'))
+  if(!results.querySelector('.v5-group'))results.replaceChildren(emptyIntent(groups,clearFilters));
  }
  function draw(){
-  root=head('以图搜图','在工作台全库搜图，自动排除已隐藏商品和站点。参考图仅在本机处理。佩戴图自动定位首饰。可以点选或框选目标，也可切换到保留背景。');
+  root=head('以图搜图','参考图仅在本机处理，搜图会排除已隐藏的商品和站点。上传或粘贴的图片可框选首饰，点击结果卡片的色条可查看匹配依据。');
   const layout=E('div','v5-layout'),side=E('div','v5-side');main=E('div','v5-main');
   stage=E('div','v5-stage');status=E('p','r-help');status.setAttribute('role','status');
   controls=E('div','v5-options');results=E('div','v5-results');
@@ -9526,6 +9657,14 @@ function search5(initial){
 function mount(box,redraw,filter){
  refresh=redraw;choose=filter;if(window.galPure)window.toggleGalPure();
  tray.hidden=flash.hidden=true;flash.setAttribute('role','status');document.body.append(dlg,tray,flash);
+ const narrowTray=matchMedia('(max-width:780px)');
+ function dockTray(){
+   const nav=find('.fx-nav');
+   if(narrowTray.matches && nav) nav.after(tray);
+   else document.body.append(tray);
+ }
+ dockTray();
+ narrowTray.addEventListener('change',dockTray);
  dlg.addEventListener('close',()=>{document.body.style.overflow=oldScroll;dlg.onpaste=null;back=[];current=null});
 window.addEventListener('keydown',e=>{if(dlg.open&&e.key==='Escape'&&!e.isComposing){e.stopImmediatePropagation();e.preventDefault();prev()}},true);
  dlg.addEventListener('keydown',e=>e.stopPropagation());
@@ -9702,6 +9841,21 @@ return {init,mount,visible,allowed,order,tags,options:opts,bundle,csv,decorate,d
  .r3 .v5-side:has(.wear55)>.r-muted{grid-row:2;grid-column:2}
  .r3 .v5-stage:has(.wear55) .focus54-actions{grid-column:1/-1;grid-row:2}
  .r3 .v5-layout .v5-stage:has(.focus54-view) .wear-enable{grid-column:1/-1;grid-row:3}
+}
+</style>
+<style id="ux62">
+body:has(#galMask.show) .r-tray {visibility:hidden;pointer-events:none}
+@media(max-width:780px){
+ body:has(.r-tray:not([hidden])){padding-bottom:0}
+ .fx-nav + .r-tray:not([hidden]){position:static;transform:none;margin:10px auto 0;max-width:100%;width:fit-content;box-sizing:border-box;gap:8px;padding:9px 10px;flex-wrap:wrap;box-shadow:none;border-radius:10px;background:#f7faff}
+ .fx-nav + .r-tray .r-remove span{font-size:12px}
+}
+@media(max-width:720px){
+ #galMask #galLight{position:relative;overscroll-behavior:contain}
+ #galMask #galLight .gal-nav{position:absolute;top:20vh;width:40px;height:40px;box-sizing:border-box}
+ #galMask #galLight .gal-nav.prev{left:7px}
+ #galMask #galLight .gal-nav.next{right:7px}
+ #galMask .gal-close{top:8px;right:8px}
 }
 </style>
 <style id="pm53">/* Step 5.3. Scoped overrides after the earlier filters and galleries. */
@@ -10134,5 +10288,70 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -->
+<style id="intent61">
+.r3 .v5-options .intent61-nav{
+ display:flex;align-items:center;gap:4px;padding:4px;background:#edf3fa;border-radius:10px;flex-wrap:wrap
+}
+.r3 .v5-options .intent61-nav button{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ flex:1 0 auto;min-height:34px;padding:5px 9px;background:transparent;color:#36567e;
+ font-size:13px;line-height:1.4;border:1px solid transparent;font-weight:600;border-radius:7px;white-space:nowrap
+}
+.r3 .v5-options .intent61-nav button:hover{background:#fff;color:#123f73}
+.r3 .v5-options .intent61-nav button.sel{color:white;background:#1c4c82;box-shadow:0 2px 5px #14395521}
+.intent61-count{display:inline-block;border-radius:5px;padding:1px 5px;font-size:11px;font-weight:600;background:#dae6f3;color:#345577;font-variant-numeric:tabular-nums}
+.sel .intent61-count{background:#ffffff26;color:white}
+.r3 .v5-results .intent61-note{font-size:12px;line-height:1.55;color:#526985;margin:-5px 0 0}
+.r3 .intent61-proof{margin:0;min-width:0}
+.r3 .intent61-proof summary{display:flex;gap:4px;align-items:center;list-style:none;cursor:pointer;min-height:26px;line-height:1.45}
+.r3 .intent61-proof summary::-webkit-details-marker{display:none}
+.r3 .intent61-proof summary span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.r3 .intent61-proof summary::after{content:"";flex:none;width:5px;height:5px;margin:-3px 2px 0 auto;transform:rotate(45deg);border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor}
+.r3 .intent61-proof[open] summary::after{transform:rotate(225deg);margin-top:2px}
+.r3 .intent61-proof summary:hover{filter:brightness(.965)}
+.r3 .intent61-proof summary:focus-visible{outline:2px solid #205f9c}
+.r3 .intent61-body{display:grid;gap:5px;margin-top:5px;padding:8px;background:#f3f6fa;color:#405c77;border-radius:5px;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.r3 .intent61-body strong{display:block;color:#1e466d;font-size:11px}
+.r3 .intent61-pick{font-size:13px;line-height:1.5;padding:8px 12px;justify-content:space-between;color:#1f5c58;background:#eaf7f4;border-radius:8px}
+.r3 .v5-results .intent61-use{background:#e7f6f2;border-color:#bfe3dc;color:#10665c;font-weight:600}
+.r3 .v5-results .intent61-use:hover{background:#d0f2e9}
+.r3 .v5-results .intent61-empty{padding:26px 18px;display:grid;gap:9px;text-align:center;justify-items:center;border:1px solid #e3eaf4;border-radius:12px}
+.r3 .v5-results .intent61-empty strong{font-size:16px;color:#1a416a}
+.r3 .v5-results .intent61-empty p{margin:0;color:#536d87;line-height:1.7;max-width:480px;font-size:13px}
+.r3 .intent61-empty .r-line{margin-top:6px;justify-content:center}
+.r3 .intent61-facts{font-size:12px;color:#15584c;line-height:1.5;overflow-wrap:anywhere}
+.r3 .intent61-facts.intent61-missing{color:#73604c}
+@media(max-width:700px){
+ .r3 .v5-layout .v5-side:has(.v5-stage>.r-photo) .v5-stage,
+ .r3 .v5-layout .v5-side:has(.v5-stage>.v5-crop):not(:has(.wear55,.focus54-view)) .v5-stage{
+  display:grid;grid-column:1/-1;grid-row:1;grid-template-columns:minmax(80px,34%) minmax(0,1fr);gap:4px 10px;align-items:center
+ }
+ .r3 .v5-layout .v5-stage>.r-photo{grid-column:1;grid-row:1/4;object-fit:contain}
+ .r3 .v5-layout .v5-stage:not(:has(.wear55,.focus54-view))>.v5-crop{grid-column:1;grid-row:1/3;min-width:0}
+ .r3 .v5-layout .v5-stage:not(:has(.wear55,.focus54-view)) .wear-enable{justify-self:start}
+ .r3 .v5-layout:not(.v5-start) .v5-side>.v5-pick{grid-row:2;grid-column:1}
+ .r3 .v5-layout:not(.v5-start) .v5-side>.r-muted{grid-row:2;grid-column:2}
+ .r3 .vs-facets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .r3 .v5-options .vs-facets select{max-width:none!important;width:100%;min-width:0}
+ .r3 .v5-options .vs-facets .vh-cross{grid-column:1;grid-row:2}
+ .r3 .v5-options .vs-facets button:last-child{grid-column:3;grid-row:2}
+ .r3 .v5-options .vs-facets:not(:has(.vh-cross)) button:last-child{grid-column:1/-1;grid-row:2}
+ .r3 .v5-options .vs-facets:has(.vh-cross) button:last-child{grid-column:2/-1}
+ .r3 .v5-options .vs-field{gap:5px}
+ .r3 .v5-options .vs-field button{flex:1}
+ .r3 .v5-options .vs-facets button.vh-cross{justify-content:center;padding-inline:3px}
+ .r3 .v5-options .vs-facets .vh-switch{flex-shrink:0}
+
+ .r3 .v5-options .intent61-nav{gap:3px}
+ .r3 .v5-options .intent61-nav button{gap:3px;min-height:34px;font-size:12px;flex:1 1 28%;padding:5px 3px}
+ .intent61-count{font-size:11px;padding:1px 3px}
+ .r3 .v5-results .intent61-empty{padding:17px 10px}
+ .r3 .intent61-pick span{flex:1 1 165px}
+ .r3 .v5-stage .r-photo{max-width:100%}
+ .r3 .v5-side .v5-stage strong{overflow-wrap:anywhere;max-width:100%}
+ .r3 .v5-card .v5-why{min-height:30px}
+ .r3 .v5-card .r-line{flex-wrap:wrap}
+}
+</style>
 </body>
 </html>

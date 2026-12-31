@@ -4,11 +4,11 @@
   "verified": 51010,
   "excluded": 13126,
   "progressTotal": 121510,
-  "generatedAt": "2026-12-31T09:01:21.085632+00:00",
-  "release": "2026-12-31-step551",
-  "source": "全球珠宝竞品调研工作台_Step5.5.1.html",
-  "sourceBytes": 419682769,
-  "sourceSha256": "ac48b4af2b39621d2f9a347cedbbd83f5b82304f846e367d8a954321a17986ee",
+  "generatedAt": "2026-12-31T09:20:01.798007+00:00",
+  "release": "2026-12-31-step62",
+  "source": "全球珠宝竞品调研工作台_Step6.2.html",
+  "sourceBytes": 419698465,
+  "sourceSha256": "cc525e3dfaad3c9ea20fd79f426c6e9cd388d5bd19221864a2c5181dad6a9ae1",
   "files": [
     {
       "path": "data/wb-b2425dc83db2b4a42dd1.js",
@@ -421,9 +421,9 @@
       "sha256": "414ddab192cbe0ce28866d99dc482ab78d6113c13a1c930eeecf921d0e0d0252"
     },
     {
-      "path": "data/wb-7d61136832369f37dfd5.js",
-      "bytes": 7479692,
-      "sha256": "7d61136832369f37dfd50ce4f93444c3bd9cb1ab34745a4abdb92715380dc29d"
+      "path": "data/wb-0735d534a7aeb8face3f.js",
+      "bytes": 7480221,
+      "sha256": "0735d534a7aeb8face3fa034674143e8a96aa7aed3b2545ba50aa13ddbf82099"
     },
     {
       "path": "data/visual-86bc421c4abccef779a0.js",
@@ -561,14 +561,14 @@
       "sha256": "3fbf40b6d2e2ae77cf582603faca13a84a54badda83c82639a91fee31b72bcc3"
     },
     {
-      "path": "data/sites-4b3f9bffa08271a772d4.js",
-      "bytes": 10182957,
-      "sha256": "4b3f9bffa08271a772d40161432b8373a2609e8af7e3d2aa9175fb5c83856e48"
+      "path": "data/sites-58dbb364d4a363204616.js",
+      "bytes": 10184367,
+      "sha256": "58dbb364d4a363204616fca9796f0abbb3e7b6be02cca54cb449c623b0bdcc6d"
     },
     {
       "path": "index.html",
-      "bytes": 1120652,
-      "sha256": "c7c423cb97bfa1e636e552f9830dabf49b00ef7d48552b1aefa40cb83ed73d16"
+      "bytes": 1134409,
+      "sha256": "3bb9e5e268afb61aac8dcb37725fbc19f6113667ca07c3d2e7772d19ae7e4d65"
     }
   ],
   "visualResources": {
@@ -649,6 +649,7 @@
     }
   },
   "compatibilityAssets": [
+    "data/sites-4b3f9bffa08271a772d4.js",
     "data/step4-0096a5ecf549b00002f0.js",
     "data/step4-045b388175791f08d4b7.js",
     "data/step4-066e96f5b673a8b591e0.js",
@@ -758,6 +759,7 @@
     "data/wb-3acf7f910c58ce2df104.js",
     "data/wb-71b3b99fa256793e9ec6.js",
     "data/wb-77e73e23a12321b9b431.js",
+    "data/wb-7d61136832369f37dfd5.js",
     "data/wb-849646503184ffbf70f2.js",
     "data/wb-aa05208851d47fd18c89.js",
     "data/wb-b3c74349ea29bfd1c4a9.js",
