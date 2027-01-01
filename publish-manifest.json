@@ -4,11 +4,11 @@
   "verified": 51010,
   "excluded": 13126,
   "progressTotal": 121510,
-  "generatedAt": "2026-12-31T10:04:38.692591+00:00",
-  "release": "2026-12-31-step63",
-  "source": "全球珠宝竞品调研工作台_Step6.3.html",
-  "sourceBytes": 419709176,
-  "sourceSha256": "6624fe727dd288a4f3c5d6ad49f75778d18d6cf845cd697b874b3e5f7831c8a7",
+  "generatedAt": "2027-01-01T01:16:48.322265+00:00",
+  "release": "2027-01-01-spec01",
+  "source": "全球珠宝竞品调研工作台_Step6.3_20270101.html",
+  "sourceBytes": 419712501,
+  "sourceSha256": "9a27b9bbf1ffb161c87ccb23b4c20171c1fd0cba798fd87ee3bdd5cbc85c4570",
   "files": [
     {
       "path": "data/wb-b2425dc83db2b4a42dd1.js",
@@ -56,9 +56,9 @@
       "sha256": "7dd27f08d7cb739e8bc36f859d4846b05c98bfab2b6eb90129de7eb466892c9c"
     },
     {
-      "path": "data/wb-867997b08e1e39c9acea.js",
-      "bytes": 2540357,
-      "sha256": "867997b08e1e39c9aceaa2a4dcc6a5bf50f6db82474f04156bc261cb274f59ae"
+      "path": "data/wb-50cf3f78bdcd154e1ba5.js",
+      "bytes": 2543341,
+      "sha256": "50cf3f78bdcd154e1ba5ed2f881de295d32cafb92c066fcdfd41b4a78371fa65"
     },
     {
       "path": "data/step4-f1b5eb2478c11afb49b4.js",
@@ -421,9 +421,9 @@
       "sha256": "414ddab192cbe0ce28866d99dc482ab78d6113c13a1c930eeecf921d0e0d0252"
     },
     {
-      "path": "data/wb-cc55ab1fdb100b8eb99a.js",
-      "bytes": 7480642,
-      "sha256": "cc55ab1fdb100b8eb99a51cd8cf75a531b6e840da9d51a0175875112db6d0eab"
+      "path": "data/wb-bea79b3b356da5000076.js",
+      "bytes": 7480983,
+      "sha256": "bea79b3b356da5000076dee2e4b666a5e6886d0ed33616360f390e80dc1ab57a"
     },
     {
       "path": "data/visual-86bc421c4abccef779a0.js",
@@ -568,7 +568,7 @@
     {
       "path": "index.html",
       "bytes": 1145192,
-      "sha256": "aabc7f4318da4e45b4d57bc62222788c1c48e7dad83398b9a1b92160555d57a7"
+      "sha256": "bc8ff713e47a70bce7a1f82027881b145f5f99417356b5267f84958ef73e1755"
     }
   ],
   "visualResources": {
@@ -763,9 +763,11 @@
     "data/wb-77e73e23a12321b9b431.js",
     "data/wb-7d61136832369f37dfd5.js",
     "data/wb-849646503184ffbf70f2.js",
+    "data/wb-867997b08e1e39c9acea.js",
     "data/wb-aa05208851d47fd18c89.js",
     "data/wb-b3c74349ea29bfd1c4a9.js",
     "data/wb-c07ca980b33962faa98e.js",
+    "data/wb-cc55ab1fdb100b8eb99a.js",
     "data/wb-f8280d2dd0f93d8c3c3d.js",
     "data/wb-ffa183693905fd5f5fcb.js",
     "media/product-cache/23904e4a29909dd676c41487d457fd0c794ed075b5f53e45dc5981cf2ed5c358.jpg",
